@@ -19,11 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Not covered by this license:
-- Photos and videos under site/public/media/ are third-party stock media
-  (Unsplash, Pexels, Mixkit) and remain under their own licenses. See
-  docs/research/素材来源与版权.md and site/src/data/media.js for sources.
-- The name and logo "鯨河建站" are not licensed for use as a brand.

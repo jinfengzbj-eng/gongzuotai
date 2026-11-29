@@ -28,4 +28,4 @@ npm --prefix site run dev      # 打开 http://127.0.0.1:5181
 
 ## 许可
 
-代码以 [MIT](LICENSE) 许可开源。`site/public/media/` 下的照片和视频来自 Unsplash、Pexels、Mixkit，遵循各自的授权，不在 MIT 范围内；"鯨河建站"名称不随代码授权。
+代码以 [MIT](LICENSE) 许可开源（例外见 [NOTICE](NOTICE)）。`site/public/media/` 下的照片和视频来自 Unsplash、Pexels、Mixkit，遵循各自的授权，不在 MIT 范围内；"鯨河建站"名称不随代码授权。

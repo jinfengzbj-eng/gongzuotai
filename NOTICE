@@ -1,0 +1,5 @@
+Not covered by the MIT license in LICENSE:
+- Photos and videos under site/public/media/ are third-party stock media
+  (Unsplash, Pexels, Mixkit) and remain under their own licenses. See
+  docs/research/素材来源与版权.md and site/src/data/media.js for sources.
+- The name and logo "鯨河建站" are not licensed for use as a brand.
