@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>功能配置</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;background:#F4F4F1}
+a{color:#1D4ED8;text-decoration:none}a:hover{color:#1E3A8A}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 1320px; background: #F4F4F1; color: #18191B; font-family: Inter, 'Noto Sans SC', system-ui, sans-serif; font-size: 14px; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <aside style="flex: 1 1 224px; max-width: 100%; box-sizing: border-box; background: #FBFBF9; border-right: 1px solid #E4E4DF; padding: 20px 14px; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 6px">
+      <div style="width: 32px; height: 32px; border-radius: 9px; background: #18191B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px">工</div>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 14px">工作台</span><span style="font-size: 12px; color: #5C5F66">只看，不用动手</span></div>
+    </div>
+    <nav aria-label="主导航" style="display: flex; flex-direction: column; gap: 2px">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="8">
+        <a href="{{ n.href }}" style="{{ n.style }}"><span>{{ n.label }}</span><span style="{{ n.countStyle }}">{{ n.count }}</span></a>
+      </sc-for>
+    </nav>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 22px">
+    <header style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 700">功能配置</h1>
+      <span style="font-size: 13px; color: #5C5F66">每家店的页面都是单独做的，但底下用的是同一套能力包。这里看每个能力包有多少家在用、是不是都升到了最新版，以及每家店配到了哪一步。</span>
+    </header>
+
+    <section aria-label="共享能力包" style="background: #FFFFFF; border: 1px solid #E4E4DF; border-radius: 14px; padding: 18px 0 6px; overflow-x: auto">
+      <h2 style="margin: 0 20px 12px; font-size: 16px; font-weight: 700">共享能力包</h2>
+      <div role="table" aria-label="共享能力包" style="min-width: 900px; font-size: 13px">
+        <div role="row" style="display: grid; grid-template-columns: 110px 80px 80px minmax(220px, 1.2fr) minmax(260px, 1.5fr); column-gap: 16px; padding: 8px 20px; border-bottom: 1px solid #E4E4DF; color: #5C5F66; font-size: 12px; font-weight: 600">
+          <span role="columnheader">能力</span><span role="columnheader">最新版</span><span role="columnheader">在用</span><span role="columnheader">已升到最新</span><span role="columnheader">说明</span>
+        </div>
+        <sc-for list="{{ packs }}" as="p" hint-placeholder-count="10">
+          <div role="row" style="display: grid; grid-template-columns: 110px 80px 80px minmax(220px, 1.2fr) minmax(260px, 1.5fr); column-gap: 16px; padding: 11px 20px; border-bottom: 1px solid #EFEFEB; align-items: center">
+            <span role="cell" style="font-weight: 600">{{ p.name }}</span>
+            <span role="cell" style="color: #3E4046">{{ p.ver }}</span>
+            <span role="cell" style="font-variant-numeric: tabular-nums">{{ p.used }}</span>
+            <div role="cell" style="display: flex; align-items: center; gap: 10px">
+              <div style="flex: 1; height: 6px; border-radius: 3px; background: #EFEFEB; overflow: hidden"><div style="{{ p.bar }}"></div></div>
+              <span style="{{ p.progStyle }}">{{ p.prog }}</span>
+            </div>
+            <span role="cell" style="color: #3E4046; line-height: 1.5">{{ p.note }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-label="每家店的配置" style="background: #FFFFFF; border: 1px solid #E4E4DF; border-radius: 14px; padding: 18px 0 8px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 0 20px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">每家店的配置</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #3E4046">
+          <span><strong style="color: #166534">✓</strong> 已启用</span>
+          <span><strong style="color: #1D4ED8">✓ 旧版</strong> 待升级</span>
+          <span><strong style="color: #8A4B08">◐</strong> 配置中</span>
+          <span><strong style="color: #5C5F66">○</strong> 想开、还没开</span>
+          <span><strong style="color: #9A9DA3">·</strong> 用不上</span>
+        </div>
+      </div>
+      <div style="overflow-x: auto">
+        <div role="table" aria-label="每家店的配置" style="min-width: 1000px; font-size: 13px">
+          <div role="row" style="display: grid; grid-template-columns: 150px repeat(9, minmax(76px, 1fr)); padding: 8px 20px; border-bottom: 1px solid #E4E4DF; color: #5C5F66; font-size: 12px; font-weight: 600">
+            <span role="columnheader">商户</span>
+            <sc-for list="{{ cols }}" as="c" hint-placeholder-count="9"><span role="columnheader" style="text-align: center">{{ c }}</span></sc-for>
+          </div>
+          <sc-for list="{{ matrix }}" as="m" hint-placeholder-count="8">
+            <div role="row" style="display: grid; grid-template-columns: 150px repeat(9, minmax(76px, 1fr)); padding: 10px 20px; border-bottom: 1px solid #EFEFEB; align-items: center">
+              <div role="cell" style="display: flex; flex-direction: column; gap: 2px"><a href="Merchant.dc.html" style="font-weight: 600; color: #18191B">{{ m.name }}</a><span style="font-size: 12px; color: #5C5F66">{{ m.type }}</span></div>
+              <sc-for list="{{ m.cells }}" as="x" hint-placeholder-count="9">
+                <span role="cell" style="{{ x.style }}">{{ x.text }}</span>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <span style="font-size: 12px; color: #5C5F66; padding: 0 20px">显示 8 家示例 · 共 120 家</span>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ACTIVE = 'Features.dc.html';
+    const NAV = [['总览', 'Main.dc.html', ''], ['官网', 'Sites.dc.html', '42'], ['小程序', 'Minis.dc.html', '86'], ['服务器', 'Servers.dc.html', '6'], ['访问分析', 'Traffic.dc.html', ''], ['功能配置', 'Features.dc.html', ''], ['运维日志', 'OpsLog.dc.html', ''], ['告警', 'Alerts.dc.html', '2']];
+    const navBase = 'display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 10px; border-radius: 8px; color: #18191B;';
+    const nav = NAV.map((n) => ({ label: n[0], href: n[1], count: n[2], style: navBase + (n[1] === ACTIVE ? ' background: #ECECE8; font-weight: 600;' : ''), countStyle: n[0] === '告警' ? 'font-size: 12px; font-weight: 600; color: #8A4B08; background: #FDF0D5; border-radius: 10px; padding: 1px 8px;' : 'font-size: 12px; color: #5C5F66;' }));
+
+    const pack = (name, ver, used, done, note) => {
+      const full = done === used;
+      return {
+        name, ver, used: used + ' 家', note,
+        prog: done + ' / ' + used,
+        bar: 'height: 100%; border-radius: 3px; width: ' + Math.round(done / used * 100) + '%; background: ' + (full ? '#0CA30C' : '#2A78D6') + ';',
+        progStyle: 'font-size: 12px; width: 56px; text-align: right; font-variant-numeric: tabular-nums; ' + (full ? 'color: #3E4046;' : 'color: #1D4ED8; font-weight: 700;')
+      };
+    };
+    const packs = [
+      pack('点单', 'v3.1', 61, 61, '全部最新'),
+      pack('预约', 'v2.4', 31, 29, '2 家店定制过预约页，agent 先在测试环境跑通再迁'),
+      pack('储值', 'v2.3', 54, 48, 'v2.3 修了退款对账，agent 逐家迁移中，预计 12 月 2 日完成'),
+      pack('会员', 'v2.0', 77, 77, '全部最新'),
+      pack('支付', 'v1.8', 79, 79, '全部最新'),
+      pack('外送', 'v1.1', 18, 18, '另有 6 家在配置中'),
+      pack('排号取杯', 'v1.4', 12, 12, '全部最新'),
+      pack('询价表单', 'v1.2', 26, 26, '官网用，全部最新'),
+      pack('活动报名', 'v1.0', 9, 9, '官网用，全部最新')
+    ];
+
+    const cols = ['点单', '预约', '储值', '会员', '支付', '外送', '排号', '询价', '报名'];
+    const cell = 'text-align: center; font-size: 13px; font-weight: 700; ';
+    const C = {
+      on: { text: '✓', style: cell + 'color: #166534;' },
+      old: { text: '✓ 旧版', style: cell + 'color: #1D4ED8; font-size: 12px;' },
+      wip: { text: '◐', style: cell + 'color: #8A4B08;' },
+      want: { text: '○', style: cell + 'color: #5C5F66;' },
+      na: { text: '·', style: cell + 'color: #9A9DA3;' }
+    };
+    const row = (name, type, s) => ({ name, type, cells: s.split(' ').map((k) => C[k]) });
+    const matrix = [
+      row('山野咖啡', '小程序', 'on na old on on wip on na na'),
+      row('青禾美甲', '小程序', 'na on want on on na na na na'),
+      row('阿福面馆', '小程序', 'on na want on on wip na na na'),
+      row('暖山茶铺', '小程序', 'on na old on on na na na na'),
+      row('拾光民宿', '官网', 'na na na na na na na on na'),
+      row('一隅书店', '官网 + 小程序', 'na na na on on na na na on'),
+      row('知了理发', '小程序 · 备案中', 'na on na on wip na na na na'),
+      row('老街修表', '官网 · 建设中', 'na wip na na na na na wip na')
+    ];
+    return { nav, packs, cols, matrix };
+  }
+}
+</script>
+</body>
+</html>

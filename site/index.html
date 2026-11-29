@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" id="vp" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+  // 手机、平板上也显示电脑版：页面按 1280 宽排版、整体缩小，可以双指放大。电脑不受影响。
+  (function () {
+    try {
+      var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+      var small = Math.min(screen.width, screen.height) < 1100;
+      // 调试用：电脑上加 ?pc=1 可以看到手机上的效果（只加样式，不改缩放）
+      if (/[?&]pc=1\b/.test(location.search)) { document.documentElement.className += ' pc-on-touch'; return; }
+      if (touch && small) {
+        // 显式给出缩放比例：有的浏览器改了 width 但不会自动缩到整页可见
+        var land = window.matchMedia('(orientation: landscape)').matches;
+        var dw = land ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+        var fit = Math.min(1, dw / 1280).toFixed(4);
+        document.getElementById('vp').setAttribute('content', 'width=1280, initial-scale=' + fit);
+        document.documentElement.className += ' pc-on-touch';
+      }
+    } catch (e) {}
+  })();
+</script>
+<meta name="theme-color" content="#0E0E10">
+<title>鯨河建站 · 让每一家小店，在手机里也好看</title>
+<meta name="description" content="给小店做小程序和官网：按你的店单独设计，连同你自己用的后台。注册、审核、备案代办。">
+<!-- 思源宋体暂用 Google Fonts，异步加载：国内连不上时不会卡住首屏，直接用系统宋体。以后改为自托管的字体子集 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&display=swap"></noscript>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

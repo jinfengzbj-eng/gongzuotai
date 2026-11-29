@@ -1,0 +1,15 @@
+# 依赖和打包产物
+node_modules/
+site/dist/
+
+# 原始素材（约 113MB，只留在本机；网页用的压缩版在 site/public/media，已入库）
+design/media-originals/
+
+# 本机设置、临时文件
+.claude/settings.local.json
+.claude/worktrees/
+.DS_Store
+*.log
+
+# 运维细节（服务器地址、部署、补丁记录），只留在维护者本机
+ops/

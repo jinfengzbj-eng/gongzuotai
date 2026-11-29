@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>青禾美甲 排班后台</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Cormorant+Garamond:ital,wght@1,600&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="min-height: 1000px; background: #FBF4F1; color: #3A1A2C; font-family: Inter, 'Noto Sans SC', system-ui, sans-serif; font-size: 14px; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <nav aria-label="后台导航" style="flex: 1 1 84px; max-width: 100%; box-sizing: border-box; background: #FFFFFF; border-right: 1px solid #EFD9D3; padding: 18px 10px; display: flex; flex-direction: column; align-items: center; gap: 6px">
+    <div aria-hidden="true" style="width: 44px; height: 44px; border-radius: 14px; background: #5B2A45; color: #FBF4F1; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; margin-bottom: 14px">禾</div>
+    <a href="#" style="width: 64px; padding: 8px 0; border-radius: 12px; background: #F6E8E4; color: #3A1A2C; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; text-decoration: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"></rect><path d="M3.5 10h17M8 3v4M16 3v4"></path></svg>排班</a>
+    <a href="#" style="width: 64px; padding: 8px 0; border-radius: 12px; color: #6B4558; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; text-decoration: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"></path><circle cx="4" cy="6" r="1"></circle><circle cx="4" cy="12" r="1"></circle><circle cx="4" cy="18" r="1"></circle></svg>预约</a>
+    <a href="#" style="width: 64px; padding: 8px 0; border-radius: 12px; color: #6B4558; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; text-decoration: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"></rect><path d="M3 10.5h18M7 15h4"></path></svg>会员卡</a>
+    <a href="#" style="width: 64px; padding: 8px 0; border-radius: 12px; color: #6B4558; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; text-decoration: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="3"></rect><circle cx="9" cy="10" r="1.8"></circle><path d="M20.5 16l-5-5-9 9"></path></svg>作品</a>
+    <a href="#" style="width: 64px; padding: 8px 0; border-radius: 12px; color: #6B4558; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; text-decoration: none">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path><path d="M16 4.5a3.2 3.2 0 010 6.4M18 14.5c1.9.8 3 2.9 3 5.5"></path></svg>技师</a>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 24px 28px 32px; display: flex; flex-direction: column; gap: 20px">
+    <header style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px; color: #7A4A63">Qinghe Nail Studio</span>
+        <h1 style="margin: 0; font-size: 26px; font-weight: 700">今天 · 11 月 28 日 周六</h1>
+        <span style="font-size: 14px; color: #6B4558">今天 10 位客人 · 2 个预约等你确认</span>
+      </div>
+      <div style="display: flex; gap: 10px">
+        <button type="button" style="font-family: inherit; height: 42px; padding: 0 16px; border-radius: 21px; border: 1px solid #E3CFC8; background: #FFFFFF; color: #3A1A2C; font-size: 14px; font-weight: 600; cursor: pointer">发新作品</button>
+        <button type="button" style="font-family: inherit; height: 42px; padding: 0 18px; border-radius: 21px; border: 0; background: #5B2A45; color: #FBF4F1; font-size: 14px; font-weight: 700; cursor: pointer">帮客人约一个</button>
+      </div>
+    </header>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <section aria-label="技师排班" style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #EFD9D3; border-radius: 18px; padding: 16px; box-sizing: border-box">
+        <div style="overflow-x: auto">
+          <div style="min-width: 640px; display: grid; grid-template-columns: 52px repeat(4, minmax(130px, 1fr)); column-gap: 8px">
+            <span></span>
+            <sc-for list="{{ techs }}" as="t" hint-placeholder-count="4">
+              <div style="display: flex; align-items: center; gap: 8px; padding: 0 4px 12px">
+                <span aria-hidden="true" style="{{ t.avatar }}"></span>
+                <div style="display: flex; flex-direction: column">
+                  <span style="font-size: 14px; font-weight: 700">{{ t.name }}</span>
+                  <span style="font-size: 12px; color: #6B4558">{{ t.sub }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="min-width: 640px; position: relative; display: grid; grid-template-columns: 52px repeat(4, minmax(130px, 1fr)); grid-template-rows: repeat(22, 30px); column-gap: 8px; background-image: repeating-linear-gradient(to bottom, #F3E7E3 0, #F3E7E3 1px, transparent 1px, transparent 60px)">
+            <sc-for list="{{ hours }}" as="h" hint-placeholder-count="11">
+              <span style="{{ h.style }}">{{ h.label }}</span>
+            </sc-for>
+            <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="8">
+              <div style="{{ b.style }}">
+                <span style="font-size: 13px; font-weight: 700">{{ b.who }}</span>
+                <span style="font-size: 12px">{{ b.what }}</span>
+                <span style="{{ b.tagStyle }}">{{ b.tag }}</span>
+              </div>
+            </sc-for>
+            <div aria-label="现在 14:30" style="grid-column: 2 / -1; grid-row: 10; align-self: start; height: 2px; background: #B05C73; position: relative; z-index: 3"></div>
+            <span style="grid-column: 1; grid-row: 10; align-self: start; margin-top: -9px; font-size: 11px; font-weight: 700; color: #FFFFFF; background: #B05C73; border-radius: 8px; padding: 1px 6px; justify-self: start; z-index: 3">14:30</span>
+          </div>
+        </div>
+      </section>
+
+      <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <section aria-label="等你确认" style="background: #FFFFFF; border: 1px solid #EFD9D3; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">等你确认</h2>
+          <sc-for list="{{ pending }}" as="p" hint-placeholder-count="2">
+            <div style="background: #FBF4F1; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 14px; font-weight: 700">{{ p.who }}</span>
+              <span style="font-size: 13px; color: #6B4558">{{ p.what }}</span>
+              <div style="display: flex; gap: 8px">
+                <button type="button" style="font-family: inherit; height: 34px; padding: 0 14px; border-radius: 17px; border: 0; background: #5B2A45; color: #FBF4F1; font-size: 13px; font-weight: 700; cursor: pointer">确认</button>
+                <button type="button" style="font-family: inherit; height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid #E3CFC8; background: #FFFFFF; color: #3A1A2C; font-size: 13px; cursor: pointer">换个时间</button>
+              </div>
+            </div>
+          </sc-for>
+        </section>
+
+        <section aria-label="会员卡快到期" style="background: #FFFFFF; border: 1px solid #EFD9D3; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 4px">
+          <h2 style="margin: 0 0 8px; font-size: 16px; font-weight: 700">会员卡快到期</h2>
+          <sc-for list="{{ cards }}" as="c" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid #F3E7E3">
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 14px; font-weight: 600">{{ c.who }}</span>
+                <span style="font-size: 12px; color: #6B4558">{{ c.what }}</span>
+              </div>
+              <button type="button" style="font-family: inherit; height: 30px; padding: 0 12px; border-radius: 15px; border: 1px solid #E3CFC8; background: #FFFFFF; color: #5B2A45; font-size: 12px; font-weight: 600; cursor: pointer">发提醒</button>
+            </div>
+          </sc-for>
+        </section>
+
+        <section aria-label="技师本周单量" style="background: #FFFFFF; border: 1px solid #EFD9D3; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">本周单量</h2>
+          <sc-for list="{{ week }}" as="w" hint-placeholder-count="4">
+            <div style="display: grid; grid-template-columns: 52px 1fr 28px; gap: 10px; align-items: center">
+              <span style="font-size: 13px">{{ w.name }}</span>
+              <div style="height: 10px; border-radius: 5px; background: #F3E7E3; overflow: hidden"><div style="{{ w.bar }}"></div></div>
+              <span style="font-size: 13px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums">{{ w.n }}</span>
+            </div>
+          </sc-for>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const av = (c) => 'width: 34px; height: 34px; border-radius: 17px; flex: 0 0 34px; background: ' + c + ';';
+    const techs = [
+      { name: '小禾', sub: '店长 · 3 单', avatar: av('#E7C9C0') },
+      { name: '阿June', sub: '资深 · 4 单', avatar: av('#D7B3C6') },
+      { name: '七七', sub: '技师 · 3 单', avatar: av('#CBD6C4') },
+      { name: '小鹿', sub: '今天休息', avatar: av('#E9E1DE') }
+    ];
+    const hours = [];
+    for (let i = 0; i < 11; i++) {
+      hours.push({ label: (10 + i) + ':00', style: 'grid-column: 1; grid-row: ' + (i * 2 + 1) + '; font-size: 12px; color: #6B4558; padding-top: 4px; font-variant-numeric: tabular-nums;' });
+    }
+    const K = {
+      done: { bg: '#DCE6D2', fg: '#2E3B25', tag: '已完成' },
+      here: { bg: '#5B2A45', fg: '#FBF4F1', tag: '服务中' },
+      booked: { bg: '#EBDDEA', fg: '#3A1A2C', tag: '已预约' },
+      pending: { bg: '#FFFFFF', fg: '#3A1A2C', tag: '待确认' },
+      rest: { bg: '#F6EFEC', fg: '#6B4558', tag: '' }
+    };
+    // row index: 10:00 = 1, every 30 min +1
+    const r = (hh, mm) => (hh - 10) * 2 + (mm === 30 ? 1 : 0) + 1;
+    const block = (col, from, to, who, what, kind) => {
+      const k = K[kind];
+      const border = kind === 'pending' ? 'border: 1.5px dashed #B05C73;' : 'border: 0;';
+      return {
+        who, what, tag: k.tag,
+        style: 'grid-column: ' + (col + 1) + '; grid-row: ' + from + ' / ' + to + '; margin: 2px 0; border-radius: 12px; padding: 8px 10px; box-sizing: border-box; display: flex; flex-direction: column; gap: 2px; overflow: hidden; z-index: 2; background: ' + k.bg + '; color: ' + k.fg + '; ' + border,
+        tagStyle: k.tag ? 'align-self: flex-start; margin-top: 2px; font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 6px; background: rgba(255,255,255,0.55); color: inherit;' : 'display: none;'
+      };
+    };
+    const blocks = [
+      block(1, r(10, 0), r(11, 30), '林女士', '单色 + 猫眼 · 次卡', 'done'),
+      block(1, r(12, 0), r(13, 0), '午休', '', 'rest'),
+      block(1, r(13, 30), r(15, 30), '陈女士', '手绘 · 法式', 'here'),
+      block(1, r(16, 0), r(17, 30), '王女士', '卸甲 + 单色', 'booked'),
+      block(1, r(19, 0), r(20, 30), '空档', '可约 90 分钟', 'rest'),
+      block(2, r(10, 30), r(12, 30), '赵女士', '延长甲 · 杏仁', 'done'),
+      block(2, r(14, 0), r(15, 0), '刘女士', '猫眼补色', 'here'),
+      block(2, r(15, 30), r(17, 0), '周女士', '单色 · 会员卡', 'pending'),
+      block(2, r(18, 0), r(19, 30), '孙女士', '手绘 · 生日款', 'booked'),
+      block(3, r(11, 0), r(12, 0), '吴女士', '护理', 'done'),
+      block(3, r(15, 0), r(17, 0), '郑女士', '延长甲', 'booked'),
+      block(3, r(19, 30), r(21, 0), '何女士', '单色 + 贴钻', 'pending'),
+      block(4, r(10, 0), r(21, 0), '今天休息', '', 'rest')
+    ];
+    const pending = [
+      { who: '周女士 · 今天 15:30', what: '阿June · 单色，用会员卡。她上次也约的阿June。' },
+      { who: '何女士 · 今天 19:30', what: '七七 · 单色 + 贴钻，第一次来，从小程序约的。' }
+    ];
+    const cards = [
+      { who: '林女士', what: '单色 10 次卡 · 剩 1 次 · 12 月 5 日到期' },
+      { who: '赵女士', what: '储值卡 · 余额 ¥80 · 12 月 12 日到期' },
+      { who: '陈女士', what: '手绘 5 次卡 · 剩 2 次 · 12 月 20 日到期' }
+    ];
+    const max = 32;
+    const bar = (n) => 'height: 100%; border-radius: 5px; background: #5B2A45; width: ' + Math.round(n / max * 100) + '%;';
+    const week = [
+      { name: '小禾', n: 32, bar: bar(32) },
+      { name: '阿June', n: 27, bar: bar(27) },
+      { name: '七七', n: 19, bar: bar(19) },
+      { name: '小鹿', n: 15, bar: bar(15) }
+    ];
+    return { techs, hours, blocks, pending, cards, week };
+  }
+}
+</script>
+</body>
+</html>

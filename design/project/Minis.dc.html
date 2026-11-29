@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>小程序列表</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;background:#F4F4F1}
+a{color:#1D4ED8;text-decoration:none}a:hover{color:#1E3A8A}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 1420px; background: #F4F4F1; color: #18191B; font-family: Inter, 'Noto Sans SC', system-ui, sans-serif; font-size: 14px; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <aside style="flex: 1 1 224px; max-width: 100%; box-sizing: border-box; background: #FBFBF9; border-right: 1px solid #E4E4DF; padding: 20px 14px; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 6px">
+      <div style="width: 32px; height: 32px; border-radius: 9px; background: #18191B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px">工</div>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 14px">工作台</span><span style="font-size: 12px; color: #5C5F66">只看，不用动手</span></div>
+    </div>
+    <nav aria-label="主导航" style="display: flex; flex-direction: column; gap: 2px">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="8">
+        <a href="{{ n.href }}" style="{{ n.style }}"><span>{{ n.label }}</span><span style="{{ n.countStyle }}">{{ n.count }}</span></a>
+      </sc-for>
+    </nav>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 22px">
+    <header style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 700">小程序 · 86 家</h1>
+      <span style="font-size: 13px; color: #5C5F66">已上线 79 · 审核中 4 · 备案中 3 · 后端在华东-2（41 家）和华东-3（45 家）</span>
+    </header>
+
+    <section aria-label="概况" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
+      <sc-for list="{{ tiles }}" as="k" hint-placeholder-count="4">
+        <div style="background: #FFFFFF; border: 1px solid #E4E4DF; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #5C5F66">{{ k.label }}</span>
+          <span style="font-size: 28px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{ k.value }}</span>
+          <span style="{{ k.subStyle }}">{{ k.sub }}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <section aria-label="还没上线的" style="background: #FFFFFF; border: 1px solid #E4E4DF; border-radius: 14px; padding: 18px 0 6px; display: flex; flex-direction: column">
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 20px 12px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">还没上线的 7 家</h2>
+        <span style="font-size: 12px; color: #5C5F66">卡在哪一步、等谁、等了多久</span>
+      </div>
+      <sc-for list="{{ pending }}" as="p" hint-placeholder-count="7">
+        <div style="display: grid; grid-template-columns: 150px 80px 1fr 90px; gap: 12px; align-items: center; padding: 11px 20px; border-top: 1px solid #EFEFEB">
+          <span style="font-weight: 600">{{ p.name }}</span>
+          <span style="{{ p.stageStyle }}">{{ p.stage }}</span>
+          <span style="color: #3E4046">{{ p.wait }}</span>
+          <span style="{{ p.ageStyle }}">{{ p.age }}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <section aria-label="已上线" style="background: #FFFFFF; border: 1px solid #E4E4DF; border-radius: 14px; padding: 18px 0 8px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0 20px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">已上线</h2>
+        <span style="font-size: 12px; color: #5C5F66">按近 7 天访问排序</span>
+      </div>
+      <div style="overflow-x: auto">
+        <div role="table" aria-label="已上线小程序" style="min-width: 1060px; font-size: 13px">
+          <div role="row" style="display: grid; grid-template-columns: 160px 90px 60px 80px 130px 80px 150px minmax(200px, 1fr); column-gap: 12px; padding: 8px 20px; border-bottom: 1px solid #E4E4DF; color: #5C5F66; font-size: 12px; font-weight: 600">
+            <span role="columnheader">小程序</span><span role="columnheader">主体</span><span role="columnheader">版本</span><span role="columnheader">服务器</span><span role="columnheader">认证年审</span><span role="columnheader">备案</span><span role="columnheader">近 7 天访问</span><span role="columnheader">最近发布</span>
+          </div>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+            <div role="row" style="display: grid; grid-template-columns: 160px 90px 60px 80px 130px 80px 150px minmax(200px, 1fr); column-gap: 12px; padding: 12px 20px; border-bottom: 1px solid #EFEFEB; align-items: center">
+              <div role="cell" style="display: flex; flex-direction: column; gap: 2px"><a href="Merchant.dc.html" style="font-size: 14px; font-weight: 600; color: #18191B">{{ r.name }}</a><span style="font-size: 12px; color: #5C5F66">{{ r.ind }}</span></div>
+              <span role="cell" style="color: #3E4046">{{ r.owner }}</span>
+              <span role="cell" style="font-weight: 600">{{ r.ver }}</span>
+              <span role="cell" style="{{ r.serverStyle }}">{{ r.server }}</span>
+              <span role="cell" style="{{ r.auditStyle }}">{{ r.audit }}</span>
+              <span role="cell" style="color: #3E4046">{{ r.icp }}</span>
+              <div role="cell" style="display: flex; align-items: flex-end; gap: 10px">
+                <span style="font-variant-numeric: tabular-nums; font-weight: 600; min-width: 48px">{{ r.visits }}</span>
+                <span aria-hidden="true" style="display: flex; align-items: flex-end; gap: 2px; height: 20px">
+                  <sc-for list="{{ r.spark }}" as="s" hint-placeholder-count="7"><span style="{{ s }}"></span></sc-for>
+                </span>
+              </div>
+              <span role="cell" style="color: #3E4046; line-height: 1.5">{{ r.last }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <span style="font-size: 12px; color: #5C5F66; padding: 0 20px">显示 8 家示例 · 共 79 家 · 点名字看详情</span>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1420}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ACTIVE = 'Minis.dc.html';
+    const NAV = [['总览', 'Main.dc.html', ''], ['官网', 'Sites.dc.html', '42'], ['小程序', 'Minis.dc.html', '86'], ['服务器', 'Servers.dc.html', '6'], ['访问分析', 'Traffic.dc.html', ''], ['功能配置', 'Features.dc.html', ''], ['运维日志', 'OpsLog.dc.html', ''], ['告警', 'Alerts.dc.html', '2']];
+    const navBase = 'display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 10px; border-radius: 8px; color: #18191B;';
+    const nav = NAV.map((n) => ({ label: n[0], href: n[1], count: n[2], style: navBase + (n[1] === ACTIVE ? ' background: #ECECE8; font-weight: 600;' : ''), countStyle: n[0] === '告警' ? 'font-size: 12px; font-weight: 600; color: #8A4B08; background: #FDF0D5; border-radius: 10px; padding: 1px 8px;' : 'font-size: 12px; color: #5C5F66;' }));
+
+    const sub = 'font-size: 12px; color: #5C5F66;';
+    const tiles = [
+      { label: '已上线', value: '79', sub: '本周新上线 4 家', subStyle: sub },
+      { label: '审核中', value: '4', sub: '平均已等 1.5 天', subStyle: sub },
+      { label: '备案中', value: '3', sub: '2 家在等店主人脸核验', subStyle: 'font-size: 12px; color: #8A4B08; font-weight: 600;' },
+      { label: '近 7 天访问', value: '25.3 万', sub: '▲ 6.6% 比上周', subStyle: 'font-size: 12px; color: #006300; font-weight: 600;' }
+    ];
+
+    const pill = 'font-size: 12px; font-weight: 600; border-radius: 6px; padding: 2px 8px; justify-self: start; white-space: nowrap; ';
+    const stage = { '审核中': pill + 'color: #3E4046; background: #EFEFEB;', '备案中': pill + 'color: #1D4ED8; background: #E3EBFF;' };
+    const age = (late) => 'font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; ' + (late ? 'color: #8A4B08; font-weight: 700;' : 'color: #3E4046;');
+    const p = (name, s, wait, a, late) => ({ name, stage: s, stageStyle: stage[s], wait, age: a, ageStyle: age(late) });
+    const pending = [
+      p('知了理发', '备案中', '等店主完成人脸核验，核验链接已发到店主微信', '5 小时', false),
+      p('拾味私厨', '备案中', '等店主完成人脸核验，agent 明早 9 点会再提醒一次', '1 天', false),
+      p('阿婆糖水', '备案中', '材料已提交，等管局审核', '▲ 6 天', true),
+      p('巷口麻辣烫', '审核中', '等微信审核 v1.0', '2 天', false),
+      p('麦田烘焙', '审核中', '等微信审核 v1.0', '1 天', false),
+      p('豆豆宠物', '审核中', '等微信审核 v1.0', '1 天', false),
+      p('早安包子铺', '审核中', '等微信审核 v1.1（加了外卖）', '3 小时', false)
+    ];
+
+    const spark = (vals) => {
+      const m = Math.max.apply(null, vals);
+      return vals.map((v) => 'width: 4px; border-radius: 2px 2px 0 0; height: ' + Math.max(2, Math.round(v / m * 20)) + 'px; background: #EB6834;');
+    };
+    const plain = 'color: #3E4046;';
+    const warnTxt = 'color: #8A4B08; font-weight: 600;';
+    const r = (name, ind, owner, ver, server, audit, auditWarn, icp, visits, sp, last) => ({
+      name, ind, owner, ver, server, serverStyle: server === '华东-3' ? warnTxt : plain, audit, auditStyle: auditWarn ? warnTxt : plain, icp, visits, spark: spark(sp), last
+    });
+    const rows = [
+      r('阿福面馆', '面馆 · 苏州', '个体工商户', 'v2.0', '华东-2', '2027 年 6 月', false, '已备案', '15,330', [2000, 2100, 2050, 2180, 2200, 2400, 2400], '11 月 21 日 加外卖入口（配置中）'),
+      r('山野咖啡', '咖啡 · 杭州', '个体工商户', 'v1.2', '华东-2', '2027 年 9 月', false, '已备案', '12,480', [1500, 1620, 1580, 1710, 1800, 2050, 2220], '今天 10:05 上新桂花燕麦拿铁'),
+      r('暖山茶铺', '茶饮 · 杭州', '企业', 'v1.4', '华东-3', '▲ 2026 年 12 月 20 日', true, '已备案', '8,040', [1000, 1050, 1020, 1100, 1150, 1310, 1410], '11 月 27 日 冬季热饮'),
+      r('青禾美甲', '美业 · 成都', '个体工商户', 'v1.3', '华东-2', '2027 年 8 月', false, '已备案', '6,210', [760, 820, 790, 850, 880, 1010, 1100], '11 月 19 日 次卡到期提醒'),
+      r('糖心烘焙', '烘焙 · 宁波', '个体工商户', 'v1.2', '华东-3', '2027 年 5 月', false, '已备案', '5,770', [700, 760, 780, 800, 820, 940, 970], '11 月 22 日 圣诞蛋糕预订'),
+      r('小满花店', '花店 · 厦门', '个体工商户', 'v1.1', '华东-2', '2027 年 10 月', false, '已备案', '4,620', [560, 600, 620, 650, 640, 760, 790], '11 月 16 日 贺卡代写'),
+      r('一隅书店', '书店 · 南京', '企业', 'v1.0', '华东-3', '2027 年 4 月', false, '已备案', '3,180', [400, 420, 430, 450, 460, 500, 520], '10 月 30 日 首次上线'),
+      r('西街花艺', '花艺 · 苏州', '个体工商户', 'v1.0', '华东-3', '▲ 2026 年 12 月 28 日', true, '已备案', '2,240', [300, 310, 300, 320, 330, 340, 340], '10 月 8 日 首次上线')
+    ];
+    return { nav, tiles, pending, rows };
+  }
+}
+</script>
+</body>
+</html>

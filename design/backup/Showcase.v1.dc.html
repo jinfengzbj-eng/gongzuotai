@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>案例商城</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;background:#FAFAF7}
+a{color:#121212}a:hover{color:#C2410C}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="background: #FAFAF7; color: #121212; font-family: Inter, 'Noto Sans SC', system-ui, sans-serif; font-size: 15px; min-height: 3520px">
+
+  <header style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+    <a href="#" style="font-weight: 900; font-size: 18px; text-decoration: none; letter-spacing: 0.02em">[品牌名]</a>
+    <nav aria-label="主导航" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px">
+      <a href="#cases" style="text-decoration: none">案例</a>
+      <a href="#how" style="text-decoration: none">怎么做</a>
+      <a href="#admin" style="text-decoration: none">后台</a>
+      <a href="#contact" style="text-decoration: none">备案代办</a>
+    </nav>
+    <a href="#contact" style="height: 40px; padding: 0 18px; border-radius: 20px; background: #121212; color: #FFFFFF; display: flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none">预约聊一聊</a>
+  </header>
+
+  <section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 56px 24px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+    <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <span style="align-self: flex-start; font-size: 13px; font-weight: 600; border: 1px solid #121212; border-radius: 16px; padding: 5px 12px">给小店做小程序和官网</span>
+      <h1 style="margin: 0; font-size: 64px; line-height: 1.08; font-weight: 900; letter-spacing: -0.02em">每一家店，<br>都是<span style="color: #D9480F">单独做</span>的。</h1>
+      <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #3F4045; max-width: 520px">不套模板，不换皮。小程序、官网，连同你自己每天用的管理后台，都按你的生意从头做一遍。备案、审核这些麻烦事，我们代办。</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <a href="#cases" style="height: 48px; padding: 0 24px; border-radius: 24px; background: #121212; color: #FFFFFF; display: flex; align-items: center; font-weight: 600; text-decoration: none">看看做过的店</a>
+        <a href="#contact" style="height: 48px; padding: 0 24px; border-radius: 24px; border: 1.5px solid #121212; display: flex; align-items: center; font-weight: 600; text-decoration: none">说说我的店</a>
+      </div>
+    </div>
+    <div aria-hidden="true" style="flex: 1 1 420px; min-width: 0; height: 440px; position: relative">
+      <div style="position: absolute; left: 4%; top: 40px; width: 178px; height: 370px; border-radius: 30px; background: #1B1D1A; padding: 8px; box-sizing: border-box; transform: rotate(-6deg); box-shadow: 0 24px 48px rgba(18,18,18,0.18)">
+        <div style="width: 100%; height: 100%; border-radius: 23px; background: #EFE7DA; overflow: hidden; display: flex; flex-direction: column">
+          <div style="height: 150px; background: #2F3E2C; color: #EFE7DA; padding: 18px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px"><span style="font-size: 11px; opacity: 0.8">山野咖啡</span><span style="font-size: 18px; font-weight: 700">前面还有 3 杯</span></div>
+          <div style="padding: 12px; display: flex; flex-direction: column; gap: 8px"><div style="height: 40px; border-radius: 10px; background: #FFFFFF"></div><div style="height: 40px; border-radius: 10px; background: #FFFFFF"></div><div style="height: 32px; border-radius: 16px; background: #C8643B"></div></div>
+        </div>
+      </div>
+      <div style="position: absolute; left: 34%; top: 0; width: 178px; height: 370px; border-radius: 30px; background: #1B1D1A; padding: 8px; box-sizing: border-box; box-shadow: 0 24px 48px rgba(18,18,18,0.2); z-index: 2">
+        <div style="width: 100%; height: 100%; border-radius: 23px; background: #FBF4F1; overflow: hidden; display: flex; flex-direction: column; padding: 16px 12px; box-sizing: border-box; gap: 10px">
+          <span style="font-size: 11px; color: #5B2A45">青禾美甲</span>
+          <span style="font-size: 17px; font-weight: 700; color: #3A1A2C">选一位技师</span>
+          <div style="display: flex; gap: 6px"><div style="width: 44px; height: 44px; border-radius: 22px; background: #E7C9C0"></div><div style="width: 44px; height: 44px; border-radius: 22px; background: #D7B3C6"></div><div style="width: 44px; height: 44px; border-radius: 22px; background: #CBD6C4"></div></div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px"><div style="height: 26px; border-radius: 8px; background: #FFFFFF"></div><div style="height: 26px; border-radius: 8px; background: #5B2A45"></div><div style="height: 26px; border-radius: 8px; background: #FFFFFF"></div><div style="height: 26px; border-radius: 8px; background: #FFFFFF"></div><div style="height: 26px; border-radius: 8px; background: #FFFFFF"></div><div style="height: 26px; border-radius: 8px; background: #FFFFFF"></div></div>
+          <div style="flex: 1; border-radius: 12px; background: #EFD9D3"></div>
+        </div>
+      </div>
+      <div style="position: absolute; right: 2%; top: 56px; width: 178px; height: 370px; border-radius: 30px; background: #1B1D1A; padding: 8px; box-sizing: border-box; transform: rotate(7deg); box-shadow: 0 24px 48px rgba(18,18,18,0.18)">
+        <div style="width: 100%; height: 100%; border-radius: 23px; background: #FFF8EE; overflow: hidden; display: flex; flex-direction: column">
+          <div style="height: 70px; background: #B3261E; color: #FFF8EE; padding: 14px 12px; box-sizing: border-box; font-weight: 900; font-size: 18px">阿福面馆</div>
+          <div style="padding: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px"><div style="height: 70px; border-radius: 8px; background: #F3DFC5"></div><div style="height: 70px; border-radius: 8px; background: #F3DFC5"></div><div style="height: 70px; border-radius: 8px; background: #F3DFC5"></div><div style="height: 70px; border-radius: 8px; background: #F3DFC5"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" aria-label="案例" style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 0 24px 80px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h2 style="margin: 0; font-size: 36px; font-weight: 900; letter-spacing: -0.01em">做过的店</h2>
+        <p style="margin: 0; color: #3F4045">每个案例都写了「为它专门做了什么」。扫码能直接用，后台也能看。</p>
+      </div>
+      <span style="font-size: 14px; color: #3F4045">{{ countText }}</span>
+    </div>
+    <div role="group" aria-label="按行业筛选" style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{ chips }}" as="c" hint-placeholder-count="6">
+        <button type="button" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button>
+      </sc-for>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 20px">
+      <sc-for list="{{ cases }}" as="k" hint-placeholder-count="6">
+        <article style="background: #FFFFFF; border: 1px solid #E6E4DE; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column">
+          <div style="{{ k.stage }}">
+            <sc-if value="{{ k.isMini }}" hint-placeholder-val="{{ true }}">
+              <div style="{{ k.phone }}">
+                <div style="{{ k.phoneHead }}"><span style="font-size: 10px; opacity: 0.85">{{ k.name }}</span><span style="font-size: 14px; font-weight: 700">{{ k.hook }}</span></div>
+                <div style="padding: 8px; display: flex; flex-direction: column; gap: 6px"><div style="{{ k.row }}"></div><div style="{{ k.row }}"></div><div style="{{ k.btn }}"></div></div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ k.isSite }}" hint-placeholder-val="{{ false }}">
+              <div style="{{ k.browser }}">
+                <div style="height: 18px; background: #EDEBE6; display: flex; gap: 4px; align-items: center; padding: 0 8px"><span style="width: 6px; height: 6px; border-radius: 3px; background: #C9C6BF"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #C9C6BF"></span><span style="width: 6px; height: 6px; border-radius: 3px; background: #C9C6BF"></span></div>
+                <div style="{{ k.siteHero }}"><span style="font-size: 10px; opacity: 0.85">{{ k.name }}</span><span style="font-size: 16px; font-weight: 700">{{ k.hook }}</span></div>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 8px"><div style="{{ k.tile }}"></div><div style="{{ k.tile }}"></div><div style="{{ k.tile }}"></div></div>
+              </div>
+            </sc-if>
+          </div>
+          <div style="padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+              <h3 style="margin: 0; font-size: 20px; font-weight: 700">{{ k.name }}</h3>
+              <span style="font-size: 13px; color: #55565B; white-space: nowrap">{{ k.meta }}</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 600; color: #55565B">为它专门做的</span>
+              <sc-for list="{{ k.made }}" as="x" hint-placeholder-count="3">
+                <span style="font-size: 14px; line-height: 1.5">· {{ x }}</span>
+              </sc-for>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px">
+              <a href="#" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #D9D6CF; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; text-decoration: none">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3zM20 14v7M14 20h3"></path></svg>
+                {{ k.tryLabel }}
+              </a>
+              <a href="#admin" style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #D9D6CF; display: flex; align-items: center; font-size: 13px; font-weight: 600; text-decoration: none">看它的后台</a>
+              <a href="#contact" style="height: 36px; padding: 0 14px; border-radius: 18px; background: #121212; color: #FFFFFF; display: flex; align-items: center; font-size: 13px; font-weight: 600; text-decoration: none">按这个思路做我的</a>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="admin" aria-label="后台也单独做" style="background: #121212; color: #F4F2EC">
+    <div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 80px 24px; display: flex; flex-direction: column; gap: 36px">
+      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+        <h2 style="margin: 0; font-size: 40px; line-height: 1.15; font-weight: 900">后台也是照你的店做的</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #C9C6BF">咖啡店的店员每天盯着出杯，美甲店的老板每天盯着排班。所以两家后台打开的第一屏完全不一样，菜单、导航、按钮都不一样。</p>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+          <div aria-hidden="true" style="height: 260px; border-radius: 14px; background: #1B1D1A; border: 1px solid #34372F; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; gap: 14px; font-size: 11px; color: #A8A193"><span style="color: #EFE7DA; font-weight: 700">出杯台</span><span>菜单</span><span>储值</span><span>会员</span></div>
+            <div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+              <div style="background: #262923; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; color: #A8A193">待制作</span><div style="height: 44px; border-radius: 8px; background: #EFE7DA"></div><div style="height: 44px; border-radius: 8px; background: #EFE7DA"></div></div>
+              <div style="background: #262923; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; color: #A8A193">制作中</span><div style="height: 44px; border-radius: 8px; background: #C8643B"></div></div>
+              <div style="background: #262923; border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; color: #A8A193">待取</span><div style="height: 44px; border-radius: 8px; background: #7E9A6B"></div><div style="height: 44px; border-radius: 8px; background: #7E9A6B"></div></div>
+            </div>
+          </div>
+          <figcaption style="font-size: 15px; line-height: 1.6"><strong>山野咖啡</strong>：打开就是出杯看板，深色大字，吧台隔两米也看得清。</figcaption>
+        </figure>
+        <figure style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+          <div aria-hidden="true" style="height: 260px; border-radius: 14px; background: #FBF4F1; padding: 16px; box-sizing: border-box; display: flex; gap: 12px">
+            <div style="width: 28px; display: flex; flex-direction: column; gap: 10px"><div style="height: 28px; border-radius: 8px; background: #5B2A45"></div><div style="height: 28px; border-radius: 8px; background: #EFD9D3"></div><div style="height: 28px; border-radius: 8px; background: #EFD9D3"></div></div>
+            <div style="flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+              <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 16px; border-radius: 4px; background: #E7C9C0"></div><div style="height: 60px; border-radius: 8px; background: #D7B3C6"></div><div style="height: 40px; border-radius: 8px; background: #FFFFFF"></div></div>
+              <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 16px; border-radius: 4px; background: #E7C9C0"></div><div style="height: 30px; border-radius: 8px; background: #FFFFFF"></div><div style="height: 80px; border-radius: 8px; background: #CBD6C4"></div></div>
+              <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 16px; border-radius: 4px; background: #E7C9C0"></div><div style="height: 90px; border-radius: 8px; background: #D7B3C6"></div></div>
+              <div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 16px; border-radius: 4px; background: #E7C9C0"></div><div style="height: 50px; border-radius: 8px; background: #FFFFFF"></div><div style="height: 50px; border-radius: 8px; background: #CBD6C4"></div></div>
+            </div>
+          </div>
+          <figcaption style="font-size: 15px; line-height: 1.6"><strong>青禾美甲</strong>：打开就是技师排班，谁几点有空、哪位客人快到了，一眼看完。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-label="怎么做" style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 80px 24px; display: flex; flex-direction: column; gap: 32px">
+    <h2 style="margin: 0; font-size: 36px; font-weight: 900">从聊天到上线</h2>
+    <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+        <li style="border-top: 2px solid #121212; padding-top: 16px; display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 13px; font-weight: 700; color: #D9480F">{{ s.n }}</span>
+          <span style="font-size: 20px; font-weight: 700">{{ s.title }}</span>
+          <span style="font-size: 15px; line-height: 1.6; color: #3F4045">{{ s.text }}</span>
+        </li>
+      </sc-for>
+    </ol>
+  </section>
+
+  <section id="contact" aria-label="说说你的店" style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 0 24px 96px">
+    <div style="background: #F1EEE6; border-radius: 24px; padding: 48px 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+      <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 36px; font-weight: 900; line-height: 1.2">说说你的店</h2>
+        <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #3F4045">留个联系方式，我们先免费聊 30 分钟。聊完会给你一份方案和预览，满意再开始做。</p>
+      </div>
+      <form style="flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">店名<input type="text" placeholder="例：山野咖啡" style="height: 46px; border-radius: 12px; border: 1px solid #D9D6CF; background: #FFFFFF; padding: 0 14px; font: inherit; font-weight: 400"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">做什么生意<input type="text" placeholder="例：社区咖啡，带外卖" style="height: 46px; border-radius: 12px; border: 1px solid #D9D6CF; background: #FFFFFF; padding: 0 14px; font: inherit; font-weight: 400"></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">手机号<input type="tel" placeholder="我们只用来约时间" style="height: 46px; border-radius: 12px; border: 1px solid #D9D6CF; background: #FFFFFF; padding: 0 14px; font: inherit; font-weight: 400"></label>
+        <button type="button" style="align-self: end; height: 46px; border-radius: 23px; border: 0; background: #121212; color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer">预约聊一聊</button>
+      </form>
+    </div>
+  </section>
+
+  <footer style="border-top: 1px solid #E6E4DE">
+    <div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 24px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: #55565B">
+      <span>[品牌名] · 给小店做小程序和官网</span>
+      <span>[ICP 备案号]</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3520}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { filter: '全部' }; }
+  renderVals() {
+    const all = [
+      { name: '山野咖啡', ind: '餐饮茶饮', city: '杭州', type: 'mini', hook: '前面还有 3 杯', bg: '#E9E1D3', screen: '#EFE7DA', head: '#2F3E2C', fg: '#EFE7DA', accent: '#C8643B', card: '#FFFFFF', made: ['到店前点单，显示「前面还有几杯」', '储值卡，充得越多送得越多', '给吧台用的深色出杯看板'] },
+      { name: '青禾美甲', ind: '美业', city: '成都', type: 'mini', hook: '选一位技师', bg: '#F3E3DF', screen: '#FBF4F1', head: '#5B2A45', fg: '#FBF4F1', accent: '#7E9A6B', card: '#FFFFFF', made: ['先选技师再选时间，看得到作品集', '次卡和会员卡，到期前自动提醒', '老板端的技师排班时间轴'] },
+      { name: '阿福面馆', ind: '餐饮茶饮', city: '苏州', type: 'mini', hook: '扫桌码点面', bg: '#F6E6D2', screen: '#FFF8EE', head: '#B3261E', fg: '#FFF8EE', accent: '#B3261E', card: '#F3DFC5', made: ['扫桌码点单，浇头和面型分开选', '后厨打印小票按工位拆分', '午市高峰的「出餐慢了」提醒'] },
+      { name: '拾光民宿', ind: '民宿酒店', city: '大理', type: 'site', hook: '洱海边的六间房', bg: '#DCE5E8', screen: '#FFFFFF', head: '#2D4A55', fg: '#F2F6F7', accent: '#D8B26E', card: '#E4ECEE', made: ['每间房一页，按季节换照片', '询价表单直达老板微信', '后台只管房态日历和询价'] },
+      { name: '一隅书店', ind: '零售', city: '南京', type: 'site', hook: '本周读书会', bg: '#E7E4F0', screen: '#FFFFFF', head: '#2E2A4F', fg: '#F1EFF8', accent: '#E0A040', card: '#ECE9F4', made: ['读书会报名和签到', '会员借阅记录', '每周书单由店主手写风格排版'] },
+      { name: '小满花店', ind: '零售', city: '厦门', type: 'mini', hook: '今天的花', bg: '#E4EEDC', screen: '#FAFCF7', head: '#3E5B32', fg: '#FAFCF7', accent: '#D96C80', card: '#FFFFFF', made: ['每天早上更新「今天的花」', '指定时间同城配送', '贺卡留言代写'] }
+    ];
+    const f = (this.state && this.state.filter) || '全部';
+    const list = f === '全部' ? all : all.filter((c) => c.ind === f);
+    const cases = list.map((c) => ({
+      name: c.name,
+      hook: c.hook,
+      made: c.made,
+      meta: c.ind + ' · ' + c.city,
+      isMini: c.type === 'mini',
+      isSite: c.type === 'site',
+      tryLabel: c.type === 'mini' ? '扫码体验' : '打开官网',
+      stage: 'height: 260px; background: ' + c.bg + '; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; padding-top: 28px; box-sizing: border-box;',
+      phone: 'width: 150px; height: 250px; border-radius: 22px 22px 0 0; background: ' + c.screen + '; border: 6px solid #1B1D1A; border-bottom: 0; overflow: hidden; box-sizing: border-box;',
+      phoneHead: 'height: 92px; background: ' + c.head + '; color: ' + c.fg + '; padding: 12px 10px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px;',
+      row: 'height: 30px; border-radius: 8px; background: ' + c.card + ';',
+      btn: 'height: 26px; border-radius: 13px; background: ' + c.accent + ';',
+      browser: 'width: 82%; height: 210px; border-radius: 10px 10px 0 0; background: ' + c.screen + '; overflow: hidden; box-shadow: 0 -6px 24px rgba(18,18,18,0.08);',
+      siteHero: 'height: 96px; background: ' + c.head + '; color: ' + c.fg + '; padding: 12px 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px;',
+      tile: 'height: 56px; border-radius: 6px; background: ' + c.card + ';'
+    }));
+    const labels = ['全部', '餐饮茶饮', '美业', '零售', '民宿酒店'];
+    const chips = labels.map((l) => ({
+      label: l,
+      pick: () => this.setState({ filter: l }),
+      style: 'height: 38px; padding: 0 18px; border-radius: 19px; font-size: 14px; font-weight: 600; cursor: pointer; ' + (l === f ? 'background: #121212; color: #FFFFFF; border: 1px solid #121212;' : 'background: #FFFFFF; color: #121212; border: 1px solid #D9D6CF;')
+    }));
+    const steps = [
+      { n: '01', title: '聊 30 分钟', text: '讲讲你的店：卖什么、客人怎么来、你每天最烦什么。' },
+      { n: '02', title: '出方案和预览', text: '我们按你的店做出小程序或官网，还有你的后台，手机上就能点。' },
+      { n: '03', title: '你点头，我们上线', text: '注册、审核我们来跑。需要你本人扫脸的那一步，会提前提醒你。' },
+      { n: '04', title: '备案和以后的维护', text: '备案代办；节日上新、改价格、加功能，说一声就行。' }
+    ];
+    return { cases, chips, steps, countText: '共 ' + list.length + ' 个案例' };
+  }
+}
+</script>
+</body>
+</html>

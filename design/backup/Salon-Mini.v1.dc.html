@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>青禾美甲 预约小程序</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;family=Cormorant+Garamond:ital,wght@1,600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#5B2A45}a:hover{color:#3A1A2C}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FBF4F1; color: #3A1A2C; font-family: Inter, 'Noto Sans SC', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="padding: 14px 18px 0; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center; height: 32px">
+      <div style="display: flex; flex-direction: column">
+        <span style="font-size: 18px; font-weight: 700; letter-spacing: 0.08em">青禾美甲</span>
+        <span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: #7A4A63">Qinghe Nail Studio</span>
+      </div>
+      <div aria-hidden="true" style="width: 86px; height: 30px; border-radius: 15px; border: 1px solid #E3CFC8; background: #FFFFFF; display: flex; align-items: center; justify-content: space-around"><span style="font-size: 14px; letter-spacing: 1px">···</span><span style="width: 1px; height: 16px; background: #E3CFC8"></span><span style="width: 14px; height: 14px; border-radius: 7px; border: 2px solid #3A1A2C; box-sizing: border-box"></span></div>
+    </div>
+
+    <div style="background: #5B2A45; color: #FBF4F1; border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 12px; opacity: 0.85">单色美甲 10 次卡</span>
+        <span style="font-size: 20px; font-weight: 700">还剩 6 次</span>
+      </div>
+      <span style="font-size: 12px; opacity: 0.85">2027.02.28 到期</span>
+    </div>
+
+    <ol aria-label="预约步骤" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 13px">
+      <li style="display: flex; flex-direction: column; gap: 6px"><span style="height: 4px; border-radius: 2px; background: #5B2A45"></span><span style="font-weight: 700">1 选技师</span></li>
+      <li style="display: flex; flex-direction: column; gap: 6px"><span style="height: 4px; border-radius: 2px; background: #5B2A45"></span><span style="font-weight: 700">2 选时间</span></li>
+      <li style="display: flex; flex-direction: column; gap: 6px"><span style="height: 4px; border-radius: 2px; background: #E3CFC8"></span><span style="color: #7A4A63">3 确认</span></li>
+    </ol>
+  </div>
+
+  <div style="padding: 16px 0 0 18px; display: flex; flex-direction: column; gap: 10px">
+    <h2 style="margin: 0; font-size: 16px; font-weight: 700">选一位技师</h2>
+    <div style="display: flex; gap: 10px; overflow: hidden; padding-right: 18px">
+      <sc-for list="{{ techs }}" as="t" hint-placeholder-count="3">
+        <button type="button" aria-pressed="{{ t.pressed }}" style="{{ t.card }}">
+          <span aria-hidden="true" style="{{ t.avatar }}"></span>
+          <span style="font-size: 15px; font-weight: 700">{{ t.name }}</span>
+          <span style="font-size: 12px; color: #7A4A63">{{ t.title }}</span>
+          <span style="font-size: 12px; color: #3A1A2C">{{ t.score }}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="padding: 14px 18px 0; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 700">小禾的作品</h2>
+      <a href="#" style="font-size: 13px">看全部 48 张</a>
+    </div>
+    <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <div style="height: 72px; border-radius: 12px; background: #E7C9C0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; box-sizing: border-box"><span style="width: 18px; height: 28px; border-radius: 9px 9px 4px 4px; background: #B05C73"></span></div>
+      <div style="height: 72px; border-radius: 12px; background: #D7DDD0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; box-sizing: border-box"><span style="width: 18px; height: 28px; border-radius: 9px 9px 4px 4px; background: #7E9A6B"></span></div>
+      <div style="height: 72px; border-radius: 12px; background: #EBDDEA; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; box-sizing: border-box"><span style="width: 18px; height: 28px; border-radius: 9px 9px 4px 4px; background: #5B2A45"></span></div>
+      <div style="height: 72px; border-radius: 12px; background: #F2E3D5; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; box-sizing: border-box"><span style="width: 18px; height: 28px; border-radius: 9px 9px 4px 4px; background: #C99A6B"></span></div>
+    </div>
+  </div>
+
+  <div style="padding: 16px 18px 0; display: flex; flex-direction: column; gap: 10px">
+    <h2 style="margin: 0; font-size: 16px; font-weight: 700">选时间</h2>
+    <div role="group" aria-label="日期" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ days }}" as="d" hint-placeholder-count="4">
+        <button type="button" style="{{ d.style }}"><span style="font-size: 12px">{{ d.w }}</span><span style="font-size: 16px; font-weight: 700">{{ d.n }}</span></button>
+      </sc-for>
+    </div>
+    <div role="group" aria-label="时间段" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ slots }}" as="s" hint-placeholder-count="8">
+        <button type="button" style="{{ s.style }}">{{ s.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="margin-top: auto; background: #FFFFFF; border-top: 1px solid #EFD9D3; padding: 12px 18px 18px; display: flex; flex-direction: column; gap: 10px">
+    <span style="font-size: 13px; color: #7A4A63">小禾 · 11 月 29 日 周日 13:00 · 单色 + 猫眼，约 90 分钟</span>
+    <a href="#" style="height: 50px; border-radius: 25px; background: #5B2A45; color: #FBF4F1; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; text-decoration: none">确认预约 · 用次卡 1 次</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const cardBase = 'width: 108px; flex: 0 0 108px; border-radius: 16px; padding: 12px 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; font-family: inherit; color: #3A1A2C;';
+    const av = (c) => 'width: 52px; height: 52px; border-radius: 26px; background: ' + c + '; margin-bottom: 4px;';
+    const techs = [
+      { name: '小禾', title: '店长 · 手绘', score: '4.9 · 812 单', pressed: 'true', card: cardBase + ' background: #FFFFFF; border: 2px solid #5B2A45;', avatar: av('#E7C9C0') },
+      { name: '阿June', title: '资深 · 猫眼', score: '4.8 · 530 单', pressed: 'false', card: cardBase + ' background: #FFFFFF; border: 1px solid #EFD9D3;', avatar: av('#D7B3C6') },
+      { name: '七七', title: '技师 · 延长甲', score: '4.9 · 207 单', pressed: 'false', card: cardBase + ' background: #FFFFFF; border: 1px solid #EFD9D3;', avatar: av('#CBD6C4') }
+    ];
+    const dayBase = 'height: 54px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; font-family: inherit;';
+    const days = [
+      { w: '今天', n: '28', style: dayBase + ' background: #FFFFFF; border: 1px solid #EFD9D3; color: #3A1A2C;' },
+      { w: '周日', n: '29', style: dayBase + ' background: #5B2A45; border: 1px solid #5B2A45; color: #FBF4F1;' },
+      { w: '周一', n: '30', style: dayBase + ' background: #FFFFFF; border: 1px solid #EFD9D3; color: #3A1A2C;' },
+      { w: '周二', n: '1', style: dayBase + ' background: #FFFFFF; border: 1px solid #EFD9D3; color: #3A1A2C;' }
+    ];
+    const slotBase = 'height: 44px; border-radius: 12px; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer;';
+    const S = {
+      free: slotBase + ' background: #FFFFFF; border: 1px solid #EFD9D3; color: #3A1A2C;',
+      picked: slotBase + ' background: #5B2A45; border: 1px solid #5B2A45; color: #FBF4F1;',
+      full: slotBase + ' background: #F3E7E3; border: 1px solid #F3E7E3; color: #8C6B79; text-decoration: line-through;'
+    };
+    const slots = [
+      { label: '10:00', style: S.full }, { label: '11:30', style: S.free }, { label: '13:00', style: S.picked }, { label: '14:30', style: S.free },
+      { label: '16:00', style: S.full }, { label: '17:30', style: S.free }, { label: '19:00', style: S.free }, { label: '20:30', style: S.full }
+    ];
+    return { techs, days, slots };
+  }
+}
+</script>
+</body>
+</html>

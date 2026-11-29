@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>山野咖啡 点单小程序</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;family=Noto+Serif+SC:wght@600;900&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2F3E2C}a:hover{color:#1E2A1C}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #EFE7DA; color: #23291F; font-family: Inter, 'Noto Sans SC', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
+
+  <div style="background: #2F3E2C; color: #EFE7DA; padding: 14px 16px 20px; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center; height: 32px">
+      <span style="font-family: 'Noto Serif SC', serif; font-weight: 900; font-size: 20px; letter-spacing: 0.06em">山野咖啡</span>
+      <div aria-hidden="true" style="width: 86px; height: 30px; border-radius: 15px; border: 1px solid rgba(239,231,218,0.35); display: flex; align-items: center; justify-content: space-around"><span style="font-size: 14px; letter-spacing: 1px">···</span><span style="width: 1px; height: 16px; background: rgba(239,231,218,0.35)"></span><span style="width: 14px; height: 14px; border-radius: 7px; border: 2px solid #EFE7DA; box-sizing: border-box"></span></div>
+    </div>
+    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px">
+      <span>文三路店 · 营业中 07:30–20:00</span>
+      <span style="background: rgba(239,231,218,0.14); border-radius: 12px; padding: 3px 10px">储值 ¥186</span>
+    </div>
+    <div style="background: #EFE7DA; color: #23291F; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <span style="font-size: 13px; color: #5A6152">你的取杯号 A027</span>
+        <span style="font-size: 13px; color: #5A6152">约 6 分钟</span>
+      </div>
+      <span style="font-family: 'Noto Serif SC', serif; font-size: 28px; font-weight: 900">前面还有 3 杯</span>
+      <div aria-hidden="true" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+        <div style="height: 6px; border-radius: 3px; background: #2F3E2C"></div>
+        <div style="height: 6px; border-radius: 3px; background: #2F3E2C"></div>
+        <div style="height: 6px; border-radius: 3px; background: #C8C0B0"></div>
+        <div style="height: 6px; border-radius: 3px; background: #C8C0B0"></div>
+      </div>
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5A6152"><span>已下单</span><span>排队中</span><span>制作中</span><span>可取杯</span></div>
+    </div>
+  </div>
+
+  <div style="padding: 14px 16px 0; display: flex; flex-direction: column; gap: 12px">
+    <div role="group" aria-label="取餐方式" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); background: #E2D8C7; border-radius: 12px; padding: 4px">
+      <button type="button" aria-pressed="true" style="height: 40px; border: 0; border-radius: 9px; background: #FFFFFF; color: #23291F; font-size: 14px; font-weight: 700; cursor: pointer">到店自取</button>
+      <button type="button" aria-pressed="false" style="height: 40px; border: 0; border-radius: 9px; background: transparent; color: #4A5143; font-size: 14px; font-weight: 600; cursor: pointer">外送 · 3km 内</button>
+    </div>
+    <div style="background: #C8643B; color: #FFF7EE; border-radius: 14px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 12px; opacity: 0.9">今日限定 · 剩 18 杯</span>
+        <span style="font-family: 'Noto Serif SC', serif; font-size: 18px; font-weight: 900">桂花燕麦拿铁</span>
+      </div>
+      <span style="font-size: 18px; font-weight: 700">¥26</span>
+    </div>
+  </div>
+
+  <div style="flex: 1; display: flex; min-height: 0; padding-top: 12px">
+    <nav aria-label="菜单分类" style="width: 84px; flex: 0 0 84px; display: flex; flex-direction: column">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+        <a href="#" style="{{ c.style }}">{{ c.label }}</a>
+      </sc-for>
+    </nav>
+    <div style="flex: 1; min-width: 0; background: #F7F2EA; border-radius: 16px 0 0 0; padding: 12px 16px 12px 14px; display: flex; flex-direction: column; gap: 4px; overflow: hidden">
+      <sc-for list="{{ items }}" as="i" hint-placeholder-count="4">
+        <div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E6DDCD; align-items: center">
+          <div aria-hidden="true" style="{{ i.thumb }}"></div>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+            <span style="font-size: 15px; font-weight: 700">{{ i.name }}</span>
+            <span style="font-size: 12px; color: #5A6152">{{ i.desc }}</span>
+            <span style="font-size: 15px; font-weight: 700; color: #2F3E2C">{{ i.price }}</span>
+          </div>
+          <sc-if value="{{ i.soldOut }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 12px; color: #5A6152; border: 1px solid #C8C0B0; border-radius: 12px; padding: 3px 10px">售罄</span>
+          </sc-if>
+          <sc-if value="{{ i.onSale }}" hint-placeholder-val="{{ true }}">
+            <button type="button" aria-label="加一杯" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #2F3E2C; color: #EFE7DA; font-size: 22px; line-height: 1; cursor: pointer">+</button>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="background: #23291F; color: #EFE7DA; margin: 0 12px 14px; border-radius: 28px; height: 56px; padding: 0 8px 0 20px; display: flex; align-items: center; justify-content: space-between">
+    <span style="font-size: 14px">2 杯 · <strong style="font-size: 17px">¥48</strong> <span style="font-size: 12px; opacity: 0.8">储值再省 ¥4.8</span></span>
+    <a href="#" style="height: 42px; padding: 0 20px; border-radius: 21px; background: #C8643B; color: #FFF7EE; display: flex; align-items: center; font-size: 15px; font-weight: 700; text-decoration: none">去下单</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const base = 'height: 52px; display: flex; align-items: center; justify-content: center; font-size: 14px; text-decoration: none;';
+    const cats = [
+      { label: '季节', style: base + ' color: #23291F; font-weight: 700; background: #F7F2EA; border-radius: 12px 0 0 12px;' },
+      { label: '经典', style: base + ' color: #4A5143;' },
+      { label: '手冲', style: base + ' color: #4A5143;' },
+      { label: '茶饮', style: base + ' color: #4A5143;' },
+      { label: '烘焙', style: base + ' color: #4A5143;' }
+    ];
+    const thumb = (c) => 'width: 56px; height: 56px; border-radius: 12px; flex: 0 0 56px; background: ' + c + ';';
+    const items = [
+      { name: '桂花燕麦拿铁', desc: '限定 · 默认少糖', price: '¥26', thumb: thumb('#D9B98A'), soldOut: false, onSale: true },
+      { name: '山野美式', desc: '自家烘焙 · 中深', price: '¥18', thumb: thumb('#6B4E3A'), soldOut: false, onSale: true },
+      { name: '冷萃 12 小时', desc: '每天只做 30 杯', price: '¥24', thumb: thumb('#3D3027'), soldOut: true, onSale: false },
+      { name: '肉桂苹果茶', desc: '无咖啡因', price: '¥22', thumb: thumb('#B9703F'), soldOut: false, onSale: true }
+    ];
+    return { cats, items };
+  }
+}
+</script>
+</body>
+</html>

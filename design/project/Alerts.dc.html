@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>告警</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;background:#F4F4F1}
+a{color:#1D4ED8;text-decoration:none}a:hover{color:#1E3A8A}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 1080px; background: #F4F4F1; color: #18191B; font-family: Inter, 'Noto Sans SC', system-ui, sans-serif; font-size: 14px; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <aside style="flex: 1 1 224px; max-width: 100%; box-sizing: border-box; background: #FBFBF9; border-right: 1px solid #E4E4DF; padding: 20px 14px; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 6px">
+      <div style="width: 32px; height: 32px; border-radius: 9px; background: #18191B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px">工</div>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 14px">工作台</span><span style="font-size: 12px; color: #5C5F66">只看，不用动手</span></div>
+    </div>
+    <nav aria-label="主导航" style="display: flex; flex-direction: column; gap: 2px">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="8">
+        <a href="{{ n.href }}" style="{{ n.style }}"><span>{{ n.label }}</span><span style="{{ n.countStyle }}">{{ n.count }}</span></a>
+      </sc-for>
+    </nav>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 22px">
+    <header style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 700">告警 · 2 条进行中</h1>
+      <span style="font-size: 13px; color: #5C5F66">大部分问题 agent 会自己处理掉；只有要花钱或要店主本人操作的，才会停下来等</span>
+    </header>
+
+    <section aria-label="进行中" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px">
+      <sc-for list="{{ active }}" as="a" hint-placeholder-count="2">
+        <article style="background: #FFFFFF; border: 1.5px solid #F0C873; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 12px; font-weight: 700; color: #8A4B08">▲ {{ a.level }}</span>
+              <h2 style="margin: 0; font-size: 17px; font-weight: 700">{{ a.title }}</h2>
+            </div>
+            <span style="{{ a.tagStyle }}">{{ a.tag }}</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 64px 1fr; gap: 8px 12px; font-size: 13px; line-height: 1.5">
+            <span style="color: #5C5F66">影响</span><span>{{ a.impact }}</span>
+            <span style="color: #5C5F66">agent</span><span>{{ a.agent }}</span>
+            <span style="color: #5C5F66">开始于</span><span>{{ a.since }}</span>
+          </div>
+          <sc-if value="{{ a.needsYou }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; gap: 8px; padding-top: 4px">
+              <button type="button" style="height: 34px; padding: 0 16px; border-radius: 9px; border: 0; background: #18191B; color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer">确认续费</button>
+              <button type="button" style="height: 34px; padding: 0 16px; border-radius: 9px; border: 1px solid #E4E4DF; background: #FFFFFF; color: #18191B; font-size: 13px; cursor: pointer">先不续</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ a.hasLink }}" hint-placeholder-val="{{ false }}">
+            <a href="{{ a.link }}" style="font-size: 13px">{{ a.linkText }}</a>
+          </sc-if>
+        </article>
+      </sc-for>
+    </section>
+
+    <section aria-label="30 天内到期" style="background: #FFFFFF; border: 1px solid #E4E4DF; border-radius: 14px; padding: 18px 0 6px">
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 0 20px 12px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">30 天内到期</h2>
+        <span style="font-size: 12px; color: #5C5F66">证书、域名、小程序认证年审、服务器续费，agent 都提前排好了</span>
+      </div>
+      <div style="overflow-x: auto">
+        <div role="table" aria-label="30 天内到期" style="min-width: 820px; font-size: 13px">
+          <sc-for list="{{ due }}" as="d" hint-placeholder-count="5">
+            <div role="row" style="display: grid; grid-template-columns: 110px 120px 130px 1fr; gap: 12px; align-items: center; padding: 11px 20px; border-top: 1px solid #EFEFEB">
+              <span role="cell" style="color: #3E4046">{{ d.kind }}</span>
+              <span role="cell" style="font-weight: 600">{{ d.who }}</span>
+              <span role="cell" style="{{ d.whenStyle }}">{{ d.when }}</span>
+              <span role="cell" style="line-height: 1.5">{{ d.plan }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="近 7 天已解决" style="background: #FFFFFF; border: 1px solid #E4E4DF; border-radius: 14px; padding: 18px 0 6px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: baseline; padding: 0 20px 12px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">近 7 天已解决 · 11 条</h2>
+        <span style="font-size: 12px; color: #5C5F66">平均 9 分钟解决，全部由 agent 处理</span>
+      </div>
+      <div style="overflow-x: auto">
+        <div role="table" aria-label="近 7 天已解决" style="min-width: 820px; font-size: 13px">
+          <sc-for list="{{ solved }}" as="s" hint-placeholder-count="5">
+            <div role="row" style="display: grid; grid-template-columns: 110px 120px 1fr 80px; gap: 12px; align-items: start; padding: 11px 20px; border-top: 1px solid #EFEFEB">
+              <span role="cell" style="color: #5C5F66">{{ s.when }}</span>
+              <span role="cell" style="font-weight: 600">{{ s.who }}</span>
+              <span role="cell" style="line-height: 1.5">{{ s.what }}</span>
+              <span role="cell" style="color: #166534; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums">{{ s.took }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <a href="OpsLog.dc.html" style="display: block; font-size: 13px; padding: 8px 20px 4px">在运维日志里看全部</a>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ACTIVE = 'Alerts.dc.html';
+    const NAV = [['总览', 'Main.dc.html', ''], ['官网', 'Sites.dc.html', '42'], ['小程序', 'Minis.dc.html', '86'], ['服务器', 'Servers.dc.html', '6'], ['访问分析', 'Traffic.dc.html', ''], ['功能配置', 'Features.dc.html', ''], ['运维日志', 'OpsLog.dc.html', ''], ['告警', 'Alerts.dc.html', '2']];
+    const navBase = 'display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 10px; border-radius: 8px; color: #18191B;';
+    const nav = NAV.map((n) => ({ label: n[0], href: n[1], count: n[2], style: navBase + (n[1] === ACTIVE ? ' background: #ECECE8; font-weight: 600;' : ''), countStyle: n[0] === '告警' ? 'font-size: 12px; font-weight: 600; color: #8A4B08; background: #FDF0D5; border-radius: 10px; padding: 1px 8px;' : 'font-size: 12px; color: #5C5F66;' }));
+
+    const tag = (kind) => 'font-size: 12px; font-weight: 600; border-radius: 6px; padding: 3px 9px; white-space: nowrap; ' + (kind === 'you' ? 'color: #8A4B08; background: #FDF0D5;' : 'color: #1D4ED8; background: #E3EBFF;');
+    const active = [
+      { level: '提醒', title: '拾光民宿 · 域名 26 天后到期', tag: '等你确认', tagStyle: tag('you'), impact: '到期后官网打不开，询价表单也收不到。', agent: '续费要付费，agent 不会自己付。你确认后它会去续 1 年，费用 [续费价格]。', since: '今天 06:00 巡检发现', needsYou: true, hasLink: false, link: '', linkText: '' },
+      { level: '告警', title: '华东-3 · 磁盘用到 86%', tag: 'agent 处理中', tagStyle: tag('doing'), impact: '这台上有 45 家小程序，目前下单都正常。超过 95% 会影响下单。', agent: '已修好停掉的日志归档任务，正在清理旧日志，预计 20 分钟后降到 71%。', since: '今天 13:50', needsYou: false, hasLink: true, link: 'Servers.dc.html', linkText: '看服务器详情' }
+    ];
+
+    const w = (urgent) => urgent ? 'color: #8A4B08; font-weight: 600;' : 'color: #3E4046;';
+    const due = [
+      { kind: 'SSL 证书', who: '一隅书店', when: '12 月 10 日 · 12 天后', whenStyle: w(true), plan: '免费证书，已排期 12 月 1 日自动续签，不用管。' },
+      { kind: '服务器续费', who: '华南-1', when: '12 月 15 日 · 17 天后', whenStyle: w(false), plan: '已开自动续费（你 10 月同意过），12 月 12 日会再提醒一次。' },
+      { kind: '认证年审', who: '暖山茶铺', when: '12 月 20 日 · 22 天后', whenStyle: w(false), plan: '要店主本人操作并付年审费。agent 12 月 5 日把步骤发给店主。' },
+      { kind: '域名', who: '拾光民宿', when: '12 月 24 日 · 26 天后', whenStyle: w(false), plan: '等你确认续费（见上面）。' },
+      { kind: '认证年审', who: '西街花艺', when: '12 月 28 日 · 30 天后', whenStyle: w(false), plan: '同暖山茶铺，agent 12 月 13 日提醒店主。' }
+    ];
+
+    const solved = [
+      { when: '今天 14:14', who: '阿福面馆', what: '午市下单变慢 → 扩容后厨打印服务', took: '6 分钟' },
+      { when: '昨天 19:12', who: '暖山茶铺', what: '新品图片审核被驳回 → 重新裁切后再提交', took: '8 分钟' },
+      { when: '昨天 10:40', who: '小鹿摄影', what: '访问突然翻倍（样片被转发）→ 图片走 CDN 加速', took: '4 分钟' },
+      { when: '11 月 25 日', who: '华东-1', what: 'CPU 短时冲到 92% → 定位到一个官网的爬虫流量，加了限流', took: '12 分钟' },
+      { when: '11 月 24 日', who: '数据库', what: '一条慢查询拖慢了会员页 → 加索引', took: '15 分钟' }
+    ];
+    return { nav, active, due, solved };
+  }
+}
+</script>
+</body>
+</html>

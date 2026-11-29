@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>服务器</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;background:#F4F4F1}
+a{color:#1D4ED8;text-decoration:none}a:hover{color:#1E3A8A}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 1040px; background: #F4F4F1; color: #18191B; font-family: Inter, 'Noto Sans SC', system-ui, sans-serif; font-size: 14px; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <aside style="flex: 1 1 224px; max-width: 100%; box-sizing: border-box; background: #FBFBF9; border-right: 1px solid #E4E4DF; padding: 20px 14px; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 6px">
+      <div style="width: 32px; height: 32px; border-radius: 9px; background: #18191B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px">工</div>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 14px">工作台</span><span style="font-size: 12px; color: #5C5F66">只看，不用动手</span></div>
+    </div>
+    <nav aria-label="主导航" style="display: flex; flex-direction: column; gap: 2px">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="8">
+        <a href="{{ n.href }}" style="{{ n.style }}"><span>{{ n.label }}</span><span style="{{ n.countStyle }}">{{ n.count }}</span></a>
+      </sc-for>
+    </nav>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 22px">
+    <header style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 700">服务器 · 6 台</h1>
+      <span style="font-size: 13px; color: #5C5F66">健康 5 · 告警 1 · 近 30 天可用率 99.97% · 超过 80% 标黄，agent 会自动处理</span>
+    </header>
+
+    <section aria-label="服务器列表" style="background: #FFFFFF; border: 1px solid #E4E4DF; border-radius: 14px; padding: 8px 0; overflow-x: auto">
+      <div role="table" aria-label="服务器列表" style="min-width: 1080px; font-size: 13px">
+        <div role="row" style="display: grid; grid-template-columns: 110px 190px repeat(3, minmax(120px, 1fr)) 110px 150px 80px; column-gap: 16px; padding: 10px 20px; border-bottom: 1px solid #E4E4DF; color: #5C5F66; font-size: 12px; font-weight: 600">
+          <span role="columnheader">服务器</span><span role="columnheader">用途</span><span role="columnheader">CPU</span><span role="columnheader">内存</span><span role="columnheader">磁盘</span><span role="columnheader">30 天可用率</span><span role="columnheader">最近备份</span><span role="columnheader">状态</span>
+        </div>
+        <sc-for list="{{ servers }}" as="s" hint-placeholder-count="6">
+          <div role="row" style="{{ s.rowStyle }}">
+            <span role="cell" style="font-size: 14px; font-weight: 700">{{ s.name }}</span>
+            <span role="cell" style="color: #3E4046; line-height: 1.5">{{ s.role }}</span>
+            <sc-for list="{{ s.meters }}" as="m" hint-placeholder-count="3">
+              <div role="cell" style="display: flex; align-items: center; gap: 8px">
+                <div style="flex: 1; height: 6px; border-radius: 3px; background: #EFEFEB; overflow: hidden"><div style="{{ m.fill }}"></div></div>
+                <span style="{{ m.textStyle }}">{{ m.text }}</span>
+              </div>
+            </sc-for>
+            <span role="cell" style="font-variant-numeric: tabular-nums">{{ s.uptime }}</span>
+            <span role="cell" style="color: #3E4046">{{ s.backup }}</span>
+            <span role="cell" style="{{ s.statusStyle }}"><span style="{{ s.dot }}"></span>{{ s.status }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+      <section aria-label="华东-3 磁盘" style="flex: 999 1 520px; min-width: 0; background: #FFFFFF; border: 1.5px solid #F0C873; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 700">华东-3 · 磁盘用量 · 近 7 天</h2>
+          <span style="font-size: 12px; font-weight: 600; color: #8A4B08; background: #FDF0D5; border-radius: 6px; padding: 2px 8px">▲ 告警 · agent 处理中</span>
+        </div>
+        <div role="img" aria-label="磁盘用量从 71% 涨到 86%，周四起超过 80% 告警线" style="position: relative; height: 200px; display: flex; gap: 10px">
+          <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 80%; border-top: 1.5px dashed #E0A93A"></div>
+          <span aria-hidden="true" style="position: absolute; left: 0; bottom: calc(80% + 4px); font-size: 11px; color: #8A4B08; font-weight: 600">告警线 80%</span>
+          <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #C3C2B7"></div>
+          <sc-for list="{{ disk }}" as="d" hint-placeholder-count="7">
+            <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px; height: 100%">
+              <span style="font-size: 11px; color: #3E4046; font-variant-numeric: tabular-nums">{{ d.v }}</span>
+              <div style="{{ d.bar }}"></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 10px">
+          <sc-for list="{{ disk }}" as="d" hint-placeholder-count="7">
+            <span style="flex: 1; text-align: center; font-size: 12px; color: #5C5F66">{{ d.label }}</span>
+          </sc-for>
+        </div>
+        <span style="font-size: 13px; color: #3E4046; line-height: 1.6">原因：小程序下单日志没按时归档，每天多涨 2–3%。这台上有 45 家小程序，目前下单都正常。</span>
+      </section>
+
+      <section aria-label="agent 正在做什么" style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E4DF; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700">agent 正在做什么</h2>
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+          <div style="display: flex; gap: 12px; padding-top: 10px; border-top: 1px solid #EFEFEB">
+            <span style="{{ s.markStyle }}">{{ s.mark }}</span>
+            <div style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 13px; line-height: 1.5">{{ s.text }}</span>
+              <span style="font-size: 12px; color: #5C5F66">{{ s.t }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ACTIVE = 'Servers.dc.html';
+    const NAV = [['总览', 'Main.dc.html', ''], ['官网', 'Sites.dc.html', '42'], ['小程序', 'Minis.dc.html', '86'], ['服务器', 'Servers.dc.html', '6'], ['访问分析', 'Traffic.dc.html', ''], ['功能配置', 'Features.dc.html', ''], ['运维日志', 'OpsLog.dc.html', ''], ['告警', 'Alerts.dc.html', '2']];
+    const navBase = 'display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 10px; border-radius: 8px; color: #18191B;';
+    const nav = NAV.map((n) => ({ label: n[0], href: n[1], count: n[2], style: navBase + (n[1] === ACTIVE ? ' background: #ECECE8; font-weight: 600;' : ''), countStyle: n[0] === '告警' ? 'font-size: 12px; font-weight: 600; color: #8A4B08; background: #FDF0D5; border-radius: 10px; padding: 1px 8px;' : 'font-size: 12px; color: #5C5F66;' }));
+
+    const meter = (pct) => {
+      const warn = pct >= 80;
+      return {
+        text: (warn ? '▲ ' : '') + pct + '%',
+        fill: 'height: 100%; border-radius: 3px; width: ' + pct + '%; background: ' + (warn ? '#FAB219' : '#8A8D93') + ';',
+        textStyle: 'font-size: 12px; width: 44px; text-align: right; font-variant-numeric: tabular-nums; ' + (warn ? 'color: #8A4B08; font-weight: 700;' : 'color: #3E4046;')
+      };
+    };
+    const server = (name, role, c, m, d, uptime, backup) => {
+      const warn = c >= 80 || m >= 80 || d >= 80;
+      return {
+        name, role, uptime, backup,
+        meters: [meter(c), meter(m), meter(d)],
+        status: warn ? '告警' : '健康',
+        dot: 'width: 8px; height: 8px; border-radius: 4px; display: inline-block; background: ' + (warn ? '#FAB219' : '#0CA30C') + ';',
+        statusStyle: 'display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; ' + (warn ? 'color: #8A4B08;' : 'color: #166534;'),
+        rowStyle: 'display: grid; grid-template-columns: 110px 190px repeat(3, minmax(120px, 1fr)) 110px 150px 80px; column-gap: 16px; padding: 14px 20px; border-bottom: 1px solid #EFEFEB; align-items: center;' + (warn ? ' background: #FFFBF0;' : '')
+      };
+    };
+    const servers = [
+      server('华东-1', '官网 · 24 个站点', 38, 57, 61, '99.99%', '每天 03:00 · 成功'),
+      server('华南-1', '官网 · 18 个站点', 22, 41, 47, '99.99%', '每天 03:00 · 成功'),
+      server('华东-2', '小程序后端 · 41 家', 46, 63, 58, '99.98%', '每小时 · 14:00 成功'),
+      server('华东-3', '小程序后端 · 45 家', 52, 70, 86, '99.95%', '每小时 · 14:00 成功'),
+      server('数据库', '主库 + 只读副本', 31, 66, 52, '100%', '每小时 · 14:00 成功'),
+      server('文件存储', '图片 / 视频 · CDN 回源', 12, 30, 72, '100%', '每天 04:00 · 成功')
+    ];
+
+    const vals = [71, 73, 75, 78, 81, 84, 86];
+    const labels = ['22 日', '23 日', '24 日', '25 日', '26 日', '27 日', '今天'];
+    const disk = vals.map((v, i) => ({
+      v: v + '%',
+      label: labels[i],
+      bar: 'width: 60%; max-width: 40px; height: ' + v + '%; flex: 0 0 auto; border-radius: 4px 4px 0 0; background: ' + (v >= 80 ? '#FAB219' : '#8A8D93') + ';'
+    }));
+
+    const mk = (kind) => 'font-size: 12px; font-weight: 700; width: 52px; flex: 0 0 52px; ' + ({ done: 'color: #166534;', doing: 'color: #1D4ED8;', next: 'color: #5C5F66;' })[kind];
+    const steps = [
+      { mark: '✓ 完成', markStyle: mk('done'), text: '查到原因：下单日志归档任务 11 月 22 日起没有执行。', t: '13:52' },
+      { mark: '✓ 完成', markStyle: mk('done'), text: '修好归档任务，补跑了 6 天的归档。', t: '14:06' },
+      { mark: '进行中', markStyle: mk('doing'), text: '清理 30 天前的原始日志（已备份到文件存储），预计降到 71%。', t: '14:10 开始 · 约 20 分钟' },
+      { mark: '之后', markStyle: mk('next'), text: '给归档任务加监控：再停一次就马上报出来。', t: '清理完成后' }
+    ];
+    return { nav, servers, disk, steps };
+  }
+}
+</script>
+</body>
+</html>

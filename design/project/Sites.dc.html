@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>官网列表</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;display=swap">
+<style>
+body{margin:0;background:#F4F4F1}
+a{color:#1D4ED8;text-decoration:none}a:hover{color:#1E3A8A}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height: 1080px; background: #F4F4F1; color: #18191B; font-family: Inter, 'Noto Sans SC', system-ui, sans-serif; font-size: 14px; display: flex; flex-wrap: wrap; align-items: stretch">
+
+  <aside style="flex: 1 1 224px; max-width: 100%; box-sizing: border-box; background: #FBFBF9; border-right: 1px solid #E4E4DF; padding: 20px 14px; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 6px">
+      <div style="width: 32px; height: 32px; border-radius: 9px; background: #18191B; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px">工</div>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 14px">工作台</span><span style="font-size: 12px; color: #5C5F66">只看，不用动手</span></div>
+    </div>
+    <nav aria-label="主导航" style="display: flex; flex-direction: column; gap: 2px">
+      <sc-for list="{{ nav }}" as="n" hint-placeholder-count="8">
+        <a href="{{ n.href }}" style="{{ n.style }}"><span>{{ n.label }}</span><span style="{{ n.countStyle }}">{{ n.count }}</span></a>
+      </sc-for>
+    </nav>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px 40px; display: flex; flex-direction: column; gap: 22px">
+    <header style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 700">官网 · 42 家</h1>
+      <span style="font-size: 13px; color: #5C5F66">在线 41 家、建设中 1 家 · 放在华东-1（24 家）和华南-1（18 家）两台服务器上</span>
+    </header>
+
+    <section aria-label="概况" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
+      <sc-for list="{{ tiles }}" as="k" hint-placeholder-count="4">
+        <div style="background: #FFFFFF; border: 1px solid #E4E4DF; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #5C5F66">{{ k.label }}</span>
+          <span style="font-size: 28px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">{{ k.value }}</span>
+          <span style="{{ k.subStyle }}">{{ k.sub }}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <section aria-label="官网列表" style="background: #FFFFFF; border: 1px solid #E4E4DF; border-radius: 14px; padding: 16px 0 8px; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 0 20px">
+        <div role="group" aria-label="筛选" style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
+            <button type="button" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+          </sc-for>
+        </div>
+        <label style="display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border: 1px solid #E4E4DF; border-radius: 9px; color: #5C5F66; font-size: 13px; width: 220px; box-sizing: border-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <input type="text" placeholder="搜店名" aria-label="搜店名" style="border: 0; outline: none; background: transparent; font: inherit; color: #18191B; flex: 1; min-width: 0">
+        </label>
+      </div>
+      <div style="overflow-x: auto">
+        <div role="table" aria-label="官网列表" style="min-width: 1120px; font-size: 13px">
+          <div role="row" style="display: grid; grid-template-columns: 170px 80px 90px 80px 60px 150px 150px 70px 150px minmax(150px, 1fr); column-gap: 12px; padding: 8px 20px; border-bottom: 1px solid #E4E4DF; color: #5C5F66; font-size: 12px; font-weight: 600">
+            <span role="columnheader">站点</span><span role="columnheader">服务器</span><span role="columnheader">状态</span><span role="columnheader">打开速度</span><span role="columnheader">页面</span><span role="columnheader">证书</span><span role="columnheader">域名</span><span role="columnheader">备案</span><span role="columnheader">近 7 天访问</span><span role="columnheader">最近更新</span>
+          </div>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+            <div role="row" style="display: grid; grid-template-columns: 170px 80px 90px 80px 60px 150px 150px 70px 150px minmax(150px, 1fr); column-gap: 12px; padding: 12px 20px; border-bottom: 1px solid #EFEFEB; align-items: center">
+              <div role="cell" style="display: flex; flex-direction: column; gap: 2px"><a href="Merchant.dc.html" style="font-size: 14px; font-weight: 600; color: #18191B">{{ r.name }}</a><span style="font-size: 12px; color: #5C5F66">{{ r.ind }}</span></div>
+              <span role="cell" style="color: #3E4046">{{ r.server }}</span>
+              <span role="cell"><span style="{{ r.statusStyle }}">{{ r.status }}</span></span>
+              <span role="cell" style="font-variant-numeric: tabular-nums">{{ r.speed }}</span>
+              <span role="cell" style="font-variant-numeric: tabular-nums">{{ r.pages }}</span>
+              <span role="cell" style="{{ r.certStyle }}">{{ r.cert }}</span>
+              <span role="cell" style="{{ r.domainStyle }}">{{ r.domain }}</span>
+              <span role="cell" style="color: #3E4046">{{ r.icp }}</span>
+              <div role="cell" style="display: flex; align-items: flex-end; gap: 10px">
+                <span style="font-variant-numeric: tabular-nums; font-weight: 600; min-width: 44px">{{ r.visits }}</span>
+                <span aria-hidden="true" style="display: flex; align-items: flex-end; gap: 2px; height: 20px">
+                  <sc-for list="{{ r.spark }}" as="p" hint-placeholder-count="7"><span style="{{ p }}"></span></sc-for>
+                </span>
+              </div>
+              <span role="cell" style="color: #3E4046; line-height: 1.5">{{ r.updated }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <span style="font-size: 12px; color: #5C5F66; padding: 0 20px">{{ foot }}</span>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1080}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'all' }; }
+  renderVals() {
+    const st = this.state || {};
+    const tab = st.tab || 'all';
+    const ACTIVE = 'Sites.dc.html';
+    const NAV = [['总览', 'Main.dc.html', ''], ['官网', 'Sites.dc.html', '42'], ['小程序', 'Minis.dc.html', '86'], ['服务器', 'Servers.dc.html', '6'], ['访问分析', 'Traffic.dc.html', ''], ['功能配置', 'Features.dc.html', ''], ['运维日志', 'OpsLog.dc.html', ''], ['告警', 'Alerts.dc.html', '2']];
+    const navBase = 'display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 10px; border-radius: 8px; color: #18191B;';
+    const nav = NAV.map((n) => ({ label: n[0], href: n[1], count: n[2], style: navBase + (n[1] === ACTIVE ? ' background: #ECECE8; font-weight: 600;' : ''), countStyle: n[0] === '告警' ? 'font-size: 12px; font-weight: 600; color: #8A4B08; background: #FDF0D5; border-radius: 10px; padding: 1px 8px;' : 'font-size: 12px; color: #5C5F66;' }));
+
+    const sub = 'font-size: 12px; color: #5C5F66;';
+    const tiles = [
+      { label: '在线', value: '41', sub: '另有 1 家建设中 · 30 天可用率 99.98%', subStyle: sub },
+      { label: '平均打开速度', value: '1.3 秒', sub: '最慢的是木子家具，2.4 秒', subStyle: sub },
+      { label: '30 天内到期', value: '2', sub: '证书 1 · 域名 1', subStyle: 'font-size: 12px; color: #8A4B08; font-weight: 600;' },
+      { label: '近 7 天访问', value: '12.0 万', sub: '▲ 5.4% 比上周', subStyle: 'font-size: 12px; color: #006300; font-weight: 600;' }
+    ];
+
+    const tabBase = 'height: 32px; padding: 0 14px; border-radius: 16px; font-size: 13px; cursor: pointer; ';
+    const tabDefs = [{ id: 'all', label: '全部 42' }, { id: 'e1', label: '华东-1' }, { id: 's1', label: '华南-1' }, { id: 'due', label: '有到期提醒 2' }];
+    const tabs = tabDefs.map((t) => ({ label: t.label, pick: () => this.setState({ tab: t.id }), style: tabBase + (t.id === tab ? 'background: #18191B; color: #FFFFFF; border: 1px solid #18191B; font-weight: 600;' : 'background: #FFFFFF; color: #18191B; border: 1px solid #E4E4DF;') }));
+
+    const pill = 'font-size: 12px; font-weight: 600; border-radius: 6px; padding: 2px 8px; white-space: nowrap; ';
+    const ST = { '在线': pill + 'color: #166534; background: #DCF2E3;', '建设中': pill + 'color: #1D4ED8; background: #E3EBFF;' };
+    const dueStyle = (warn) => warn ? 'color: #8A4B08; font-weight: 600;' : 'color: #3E4046;';
+    const spark = (vals) => {
+      if (!vals) return [];
+      const m = Math.max.apply(null, vals);
+      return vals.map((v) => 'width: 4px; border-radius: 2px 2px 0 0; height: ' + Math.max(2, Math.round(v / m * 20)) + 'px; background: #2A78D6;');
+    };
+    const r = (o) => ({
+      name: o.name, ind: o.ind, server: o.server, status: o.status, statusStyle: ST[o.status],
+      speed: o.speed, pages: o.pages, cert: o.cert, certStyle: dueStyle(o.certWarn), domain: o.domain, domainStyle: dueStyle(o.domainWarn),
+      icp: o.icp, visits: o.visits, spark: spark(o.spark), updated: o.updated, srv: o.server, due: !!(o.certWarn || o.domainWarn)
+    });
+    const all = [
+      r({ name: '拾光民宿', ind: '民宿 · 大理', server: '华南-1', status: '在线', speed: '1.1 秒', pages: 8, cert: '2027 年 5 月', domain: '▲ 26 天后到期', domainWarn: true, icp: '已备案', visits: '9,870', spark: [1200, 1260, 1300, 1340, 1420, 1610, 1740], updated: '等你确认续费' }),
+      r({ name: '一隅书店', ind: '书店 · 南京', server: '华东-1', status: '在线', speed: '1.4 秒', pages: 11, cert: '▲ 12 天后 · 已排期续签', certWarn: true, domain: '2027 年 8 月', icp: '已备案', visits: '7,450', spark: [900, 980, 1010, 1050, 1080, 1190, 1240], updated: '昨天 读书会报名页' }),
+      r({ name: '云栖客栈', ind: '客栈 · 丽江', server: '华南-1', status: '在线', speed: '1.2 秒', pages: 6, cert: '2027 年 2 月', domain: '2027 年 6 月', icp: '已备案', visits: '5,120', spark: [640, 700, 690, 720, 760, 790, 820], updated: '11 月 25 日 换冬季照片' }),
+      r({ name: '木子家具', ind: '家具 · 佛山', server: '华南-1', status: '在线', speed: '2.4 秒', pages: 23, cert: '2027 年 4 月', domain: '2028 年 1 月', icp: '已备案', visits: '4,380', spark: [600, 610, 630, 590, 640, 650, 660], updated: 'agent 在压缩产品大图' }),
+      r({ name: '小鹿摄影', ind: '摄影工作室 · 杭州', server: '华东-1', status: '在线', speed: '1.6 秒', pages: 9, cert: '2027 年 7 月', domain: '2027 年 10 月', icp: '已备案', visits: '3,960', spark: [420, 480, 510, 530, 560, 940, 520], updated: '11 月 27 日 加样片' }),
+      r({ name: '青竹茶室', ind: '茶室 · 苏州', server: '华东-1', status: '在线', speed: '1.0 秒', pages: 5, cert: '2027 年 3 月', domain: '2027 年 3 月', icp: '已备案', visits: '2,840', spark: [380, 390, 400, 410, 400, 450, 410], updated: '11 月 20 日' }),
+      r({ name: '三味书法', ind: '培训 · 绍兴', server: '华东-1', status: '在线', speed: '1.1 秒', pages: 7, cert: '2027 年 6 月', domain: '2027 年 9 月', icp: '已备案', visits: '2,310', spark: [300, 320, 330, 340, 330, 340, 350], updated: '11 月 18 日 寒假班报名' }),
+      r({ name: '阿杰汽修', ind: '汽修 · 无锡', server: '华东-1', status: '在线', speed: '1.3 秒', pages: 4, cert: '2027 年 1 月', domain: '2027 年 4 月', icp: '已备案', visits: '1,980', spark: [260, 270, 290, 280, 300, 310, 270], updated: '11 月 10 日' }),
+      r({ name: '老街修表', ind: '维修 · 上海', server: '华东-1', status: '建设中', speed: '—', pages: 3, cert: '已申请', domain: '2027 年 11 月', icp: '备案中', visits: '—', spark: null, updated: 'agent 在做第 2 版方案' })
+    ];
+    const rows = all.filter((x) => tab === 'all' || (tab === 'e1' && x.srv === '华东-1') || (tab === 's1' && x.srv === '华南-1') || (tab === 'due' && x.due));
+    const foot = '显示 ' + rows.length + ' 家示例 · 共 42 家 · 点店名看详情';
+    return { nav, tiles, tabs, rows, foot };
+  }
+}
+</script>
+</body>
+</html>

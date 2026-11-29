@@ -1,0 +1,198 @@
+import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { HERO_SETS } from '../data/content.js';
+import { MEDIA, img } from '../data/media.js';
+import { EASE } from './ui.jsx';
+import { MiniThumb } from '../minis/Device.jsx';
+import { useMini } from '../minis/Viewer.jsx';
+
+const DUR = 6500;
+const PORTRAIT_Q = '(max-aspect-ratio: 1/1)';
+// 手机、平板上显示的是电脑版（见 index.html），首屏也按电脑的横版视频和封面来
+const PC_TOUCH = typeof document !== 'undefined' && document.documentElement.classList.contains('pc-on-touch');
+
+/** 左右滑动：手指横向划过 50px 以上算一次（只认触摸，不影响鼠标和上下滚动） */
+export function useSwipe(onLeft, onRight) {
+  const start = useRef(null);
+  return {
+    onTouchStart: (e) => { const t = e.touches[0]; start.current = { x: t.clientX, y: t.clientY }; },
+    onTouchEnd: (e) => {
+      const s = start.current; start.current = null;
+      if (!s || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - s.x;
+      const dy = e.changedTouches[0].clientY - s.y;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx < 0 ? onLeft : onRight)();
+    },
+  };
+}
+
+export default function Hero() {
+  const reduce = useReducedMotion();
+  const mini = useMini();
+  const heroRef = useRef(null);
+  const vids = [useRef(null), useRef(null)];
+  const slotRef = useRef(0); // 当前正在显示的是哪一个 video 元素
+  const firstRef = useRef(true);
+  const [on, setOn] = useState(-1); // -1 = 视频还没就绪，先显示封面图
+  const [idx, setIdx] = useState(0);
+  const [inView, setInView] = useState(true);
+  const [portrait, setPortrait] = useState(() => (typeof window !== 'undefined' && !PC_TOUCH ? window.matchMedia(PORTRAIT_Q).matches : false));
+
+  const set = HERO_SETS[idx];
+  const swipe = useSwipe(() => setIdx((i) => (i + 1) % HERO_SETS.length), () => setIdx((i) => (i - 1 + HERO_SETS.length) % HERO_SETS.length));
+
+  // 横竖屏切换时换视频源
+  useEffect(() => {
+    if (PC_TOUCH) return undefined;
+    const mq = window.matchMedia(PORTRAIT_Q);
+    const f = () => setPortrait(mq.matches);
+    mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener(f);
+    return () => (mq.removeEventListener ? mq.removeEventListener('change', f) : mq.removeListener(f));
+  }, []);
+
+  // 首屏不在视野内时暂停（省电、省流量）
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.2 });
+    if (heroRef.current) io.observe(heroRef.current);
+    return () => io.disconnect();
+  }, []);
+
+  // 加载并交叉淡化到当前行业的视频：
+  // 下一段已预加载好 → 直接交叉淡化；还没好 → 先淡出旧视频露出新封面，视频就绪后再淡入
+  useEffect(() => {
+    const urlOf = (s) => { const id = portrait ? s.port : s.land; return id ? MEDIA[id]?.url : undefined; };
+    const url = urlOf(HERO_SETS[idx]);
+    const target = firstRef.current ? 0 : 1 - slotRef.current;
+    const v = vids[target].current;
+    const other = vids[1 - target].current;
+    if (!v) return undefined;
+    if (!url) {
+      // 这一格没有视频：淡出当前视频，只留封面静图慢推
+      setOn(-1);
+      const cur = vids[slotRef.current].current;
+      const spare = vids[1 - slotRef.current].current;
+      const t = setTimeout(() => {
+        if (cur) cur.pause();
+        // 静图期间把下一段视频预加载到空闲的那个 video 里
+        const nextUrl = urlOf(HERO_SETS[(idx + 1) % HERO_SETS.length]);
+        if (spare && nextUrl && spare.dataset.src !== nextUrl) { spare.dataset.src = nextUrl; spare.muted = true; spare.src = nextUrl; spare.load(); }
+      }, 1000);
+      return () => clearTimeout(t);
+    }
+    let cancelled = false;
+    let preloadTimer;
+    if (v.dataset.src !== url) { v.dataset.src = url; v.src = url; }
+    v.muted = true; v.defaultMuted = true;
+    const go = () => {
+      if (cancelled) return;
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+      slotRef.current = target;
+      setOn(target);
+      firstRef.current = false;
+      // 旧视频淡出后暂停，并把下一段预加载进去
+      preloadTimer = setTimeout(() => {
+        if (!other || cancelled) return;
+        other.pause();
+        const nextUrl = urlOf(HERO_SETS[(idx + 1) % HERO_SETS.length]);
+        if (nextUrl && other.dataset.src !== nextUrl) { other.dataset.src = nextUrl; other.muted = true; other.src = nextUrl; other.load(); }
+      }, 1000);
+    };
+    if (v.readyState >= 3) go();
+    else {
+      if (!firstRef.current) setOn(-1);
+      v.addEventListener('canplay', go, { once: true });
+    }
+    return () => { cancelled = true; clearTimeout(preloadTimer); v.removeEventListener('canplay', go); };
+  }, [idx, portrait]);
+
+  // 轮播计时
+  useEffect(() => {
+    if (reduce || !inView || mini.isOpen) return undefined;
+    const t = setTimeout(() => setIdx((i) => (i + 1) % HERO_SETS.length), DUR);
+    return () => clearTimeout(t);
+  }, [idx, inView, reduce, mini.isOpen]);
+
+  // 不在视野内暂停视频；微信等不允许自动播放时，用户第一次触摸后再播
+  useEffect(() => {
+    const v = on >= 0 ? vids[on].current : null;
+    if (!v) return undefined;
+    if (inView) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
+    const kick = () => { const p = vids[slotRef.current].current?.play(); if (p && p.catch) p.catch(() => {}); };
+    window.addEventListener('touchstart', kick, { once: true, passive: true });
+    return () => window.removeEventListener('touchstart', kick);
+  }, [inView, on]);
+
+  const poster = img(portrait ? set.posterPort : set.posterLand, portrait ? 1000 : 1800);
+  const lineIn = (i) => ({
+    initial: { y: '105%' },
+    animate: { y: 0 },
+    transition: { duration: 0.9, ease: EASE, delay: 0.15 + i * 0.12 },
+  });
+
+  return (
+    <section className={'hero' + (inView ? '' : ' paused')} id="top" ref={heroRef} aria-label="首屏" {...swipe}>
+      <div className="hero-media" aria-hidden="true">
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={poster}
+            className="hero-poster"
+            src={poster}
+            alt=""
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.9, ease: EASE }}
+          />
+        </AnimatePresence>
+        {vids.map((r, i) => (
+          <video key={i} ref={r} className={'hv' + (on === i ? ' on' : '')} muted playsInline loop preload="auto"
+            webkit-playsinline="true" x5-playsinline="true" />
+        ))}
+        <div className="grade-layer" />
+        <div className="grain" />
+        <div className="hero-shade" />
+      </div>
+
+      <div className="hero-in">
+        <div className="hero-copy">
+          <motion.span className="eyebrow" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}>
+            给小店做小程序和官网
+          </motion.span>
+          <h1 className="display">
+            <span className="line"><motion.span {...lineIn(0)}>让每一家小店，</motion.span></span>
+            <span className="line"><motion.span {...lineIn(1)}>在手机里也好看。</motion.span></span>
+          </h1>
+          <motion.p className="lede" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.45 }}>
+            小程序、官网，连同你自己每天用的后台，都按你的店单独设计。注册、审核、备案，我们代办。
+          </motion.p>
+          <motion.div className="ctas" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.58 }}>
+            <a className="btn btn-light" href="#cases">看看做过的店</a>
+            <a className="btn btn-ghost" href="#contact">聊聊我的店</a>
+          </motion.div>
+          <motion.button type="button" className="hero-try" onClick={(e) => mini.open(set.key, e.currentTarget)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.7 }}>
+            试一下{set.shop}的小程序
+            <span className="ph-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg></span>
+          </motion.button>
+        </div>
+
+        <motion.div className="hero-phone" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: EASE, delay: 0.35 }}>
+          <div className="hero-phone-btn">
+            <button type="button" className="hero-hit" onClick={(e) => mini.open(set.key, e.currentTarget.parentElement.querySelector('.phone'))} aria-label={'打开' + set.shop + '的演示小程序'} />
+            <MiniThumb app={set.key} lazy />
+            <span className="open-pill">点开试试 · {set.shop}<i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg></i></span>
+          </div>
+        </motion.div>
+      </div>
+
+      <div className="hero-rail" role="tablist" aria-label="行业" style={{ '--dur': DUR + 'ms' }}>
+        {HERO_SETS.map((s, i) => (
+          <button key={s.key} type="button" role="tab" className="rail-item" aria-selected={i === idx} onClick={() => setIdx(i)}>
+            <span>{s.label}</span>
+            <span className="rail-bar"><i key={i === idx ? 'a' + idx : 'b'} /></span>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}

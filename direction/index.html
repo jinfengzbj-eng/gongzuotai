@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>首页设计方向板 v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#hero">设计方向板 <span>v1</span></a>
+  <nav aria-label="板块">
+    <a href="#rules">规律</a>
+    <a href="#grade">调色</a>
+    <a href="#compose">叠界面</a>
+    <a href="#type">字体配色</a>
+    <a href="#motion">动效</a>
+    <a href="#assets">素材</a>
+    <a href="#story">分镜</a>
+    <a href="#tech">技术版权</a>
+  </nav>
+</header>
+
+<!-- 1. 首屏样片 -->
+<section class="hero" id="hero" aria-label="首屏样片">
+  <div class="hero-media" aria-hidden="true">
+    <video class="hv on" muted playsinline loop preload="auto"></video>
+    <video class="hv" muted playsinline loop preload="auto"></video>
+    <div class="grade-layer"></div>
+    <div class="grain"></div>
+    <div class="hero-shade"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow reveal">给小店做小程序和官网</span>
+      <h1 class="display reveal" style="--d: 1">让每一家小店，<br>在手机里也好看。</h1>
+      <p class="lede reveal" style="--d: 2">小程序、官网，连同你自己每天用的后台，都按你的店单独设计。注册、审核、备案，我们代办。</p>
+      <div class="ctas reveal" style="--d: 3">
+        <a class="btn btn-light" href="#story">看看做过的店</a>
+        <a class="btn btn-ghost" href="#tech">聊聊我的店</a>
+      </div>
+    </div>
+
+    <div class="hero-phone reveal" style="--d: 2" aria-hidden="true">
+      <div class="phone">
+        <div class="screen" id="phoneScreen">
+          <div class="ps-bar"><span id="psShop">山野咖啡</span><i></i></div>
+          <div class="ps-hero" id="psHero"><small id="psTag">到店前点好</small><b id="psLine">前面还有 3 杯</b></div>
+          <div class="ps-rows"><i></i><i></i><i></i></div>
+          <div class="ps-btn" id="psBtn"></div>
+        </div>
+      </div>
+      <span class="phone-note">小程序演示位 · 素材后续补做</span>
+    </div>
+  </div>
+
+  <div class="hero-rail" id="heroRail" role="tablist" aria-label="行业"></div>
+  <button class="tap-hint" id="tapHint" type="button" hidden>轻触播放视频</button>
+  <p class="frame-note">首屏样片 · 视频为图库演示素材，按行业每 6.5 秒切换</p>
+</section>
+
+<main>
+
+<!-- 2. 规律 -->
+<section class="sec" id="rules">
+  <header class="sec-head reveal">
+    <span class="kicker">01 · 看了什么</span>
+    <h2 class="h2">大牌卖"好看"，都在做这几件事</h2>
+    <p class="sub">实际打开了 Squarespace、Shopify、Blue Bottle、Apple 中国、Framer、飞书，电脑端和手机端都看过。</p>
+  </header>
+  <div class="rule-grid">
+    <article class="rule reveal">
+      <img src="refs/squarespace-hero.jpg" alt="Squarespace 首屏" loading="lazy">
+      <h3>按行业轮播真人实拍</h3>
+      <p>Squarespace 首屏轮播 4 段店主实拍视频，每段配那个行业的网站从底部探出。商户一眼看到"像我这样的店"。</p>
+    </article>
+    <article class="rule reveal" style="--d: 1">
+      <img src="refs/squarespace-cards.jpg" alt="Squarespace 卡片" loading="lazy">
+      <h3>实景在前，界面在后</h3>
+      <p>产品界面做成小卡片，叠在有温度的实景照片上，比干巴巴放截图高级得多。</p>
+    </article>
+    <article class="rule reveal" style="--d: 2">
+      <img src="refs/shopify-gallery.jpg" alt="Shopify 商户画廊" loading="lazy">
+      <h3>案例做成横向画廊</h3>
+      <p>Shopify 把商户的店铺和手机界面排成一条可滑动的画廊，案例本身就是最好的广告。</p>
+    </article>
+    <article class="rule reveal">
+      <img src="refs/bluebottle-hero.jpg" alt="Blue Bottle 首屏" loading="lazy">
+      <h3>同一角度，同一色调</h3>
+      <p>Blue Bottle 全站照片机位、背景、色调统一，所以显得贵。我们用免费素材，靠统一调色也能做到。</p>
+    </article>
+    <article class="rule reveal" style="--d: 1">
+      <img src="refs/shopify-mobile.jpg" alt="Shopify 手机端" loading="lazy">
+      <h3>手机端：大字、通栏按钮</h3>
+      <p>标题更大、按钮占满宽度、视频先出封面图；Squarespace 还在底部常驻一个"开始"按钮。</p>
+    </article>
+    <article class="rule reveal" style="--d: 2">
+      <img src="refs/feishu-popup.jpg" alt="飞书弹窗" loading="lazy">
+      <h3>反面：一进来就弹窗</h3>
+      <p>飞书首页先弹一个大框挡住内容。我们的首页不弹窗，让画面先说话。</p>
+    </article>
+  </div>
+</section>
+
+<!-- 3. 调色 -->
+<section class="sec sec-tint" id="grade">
+  <header class="sec-head reveal">
+    <span class="kicker">02 · 统一调色</span>
+    <h2 class="h2">不同图库的素材，看起来像一次拍摄</h2>
+    <p class="sub">左边是原图，右边加了同一层调色：降一点饱和、提一点暖、轻微颗粒。按住图片可以看原图。</p>
+  </header>
+  <div class="grade-grid" id="gradeGrid"></div>
+</section>
+
+<!-- 4. 叠界面 -->
+<section class="sec" id="compose">
+  <header class="sec-head reveal">
+    <span class="kicker">03 · 实景 + 浮动界面</span>
+    <h2 class="h2">先让人看到店，再看到界面</h2>
+    <p class="sub">"能做什么"那一屏的样子：一张有温度的实景，上面漂着几张这家店小程序里的真实卡片。</p>
+  </header>
+  <div class="stage reveal" id="stage">
+    <img class="graded" id="stageImg" alt="" loading="lazy">
+    <div class="grade-layer"></div>
+    <div class="grain"></div>
+    <div class="float f1"><span class="dot" style="background:#2F3E2C"></span><div><small>山野咖啡 · 取杯号 A027</small><b>前面还有 3 杯</b></div></div>
+    <div class="float f2"><span class="dot" style="background:#C8643B"></span><div><small>储值到账</small><b>+¥345 · 充 300 送 45</b></div></div>
+    <div class="float f3"><span class="dot" style="background:#5B2A45"></span><div><small>青禾美甲 · 已预约</small><b>小禾 · 明天 13:00</b></div></div>
+  </div>
+</section>
+
+<!-- 5. 字体配色 -->
+<section class="sec sec-tint" id="type">
+  <header class="sec-head reveal">
+    <span class="kicker">04 · 字体、颜色、圆角</span>
+    <h2 class="h2">一套规则管全站</h2>
+  </header>
+  <div class="type-grid">
+    <div class="type-card reveal">
+      <span class="label">标题 · 思源宋体 600（开源可商用，上线时自托管）</span>
+      <p class="spec-display">一碗面的热气，<br>也值得被好好看见。</p>
+      <span class="label">正文 · 系统黑体（苹方 / 鸿蒙 / 微软雅黑）</span>
+      <p class="spec-body">小程序、官网，连同你自己每天用的后台，都按你的店单独设计。注册、审核、备案，我们代办。</p>
+      <div class="scale">
+        <span>电脑端标题 64–72</span><span>手机端标题 36–40</span><span>小标题 28–36</span><span>正文 16–17</span><span>注释 13</span>
+      </div>
+    </div>
+    <div class="type-card reveal" style="--d: 1">
+      <span class="label">颜色</span>
+      <div class="swatches">
+        <div class="sw" style="background:#F5F1EA"><b>纸白</b><small>#F5F1EA · 底色</small></div>
+        <div class="sw dark" style="background:#1B1714"><b>墨黑</b><small>#1B1714 · 文字 / 按钮</small></div>
+        <div class="sw" style="background:#6E665D;color:#fff"><b>灰褐</b><small>#6E665D · 次要文字</small></div>
+        <div class="sw dark" style="background:#B0532C"><b>陶土</b><small>#B0532C · 唯一点缀色</small></div>
+        <div class="sw dark" style="background:#15110E"><b>夜色</b><small>#15110E · 沉浸段落</small></div>
+      </div>
+      <span class="label" style="margin-top:24px">圆角与阴影</span>
+      <div class="radii">
+        <div class="r r24">大卡片 24</div>
+        <div class="r r16">界面卡片 16</div>
+        <div class="r r99">按钮 全圆</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. 动效 -->
+<section class="sec" id="motion">
+  <header class="sec-head reveal">
+    <span class="kicker">05 · 动效</span>
+    <h2 class="h2">一种缓动，三档时长</h2>
+    <p class="sub">只动位置和透明度，中低端安卓也流畅。缓动 cubic-bezier(0.22, 1, 0.36, 1)：快出、慢停、不弹跳。小交互 200ms，元素进场 600ms，大图切换 900ms。系统开启"减少动态效果"时全部关闭。</p>
+  </header>
+  <div class="motion-grid">
+    <div class="demo reveal">
+      <div class="demo-box" id="demoRise">
+        <div class="rise-card">点单</div><div class="rise-card">预约</div><div class="rise-card">储值</div>
+      </div>
+      <div class="demo-foot"><b>上浮进场</b><span>上移 24px + 淡入，同组依次间隔 70ms</span><button type="button" data-replay="demoRise">重放</button></div>
+    </div>
+    <div class="demo reveal" style="--d: 1">
+      <div class="demo-box clipbox" id="demoClip"><img class="graded" id="clipImg" alt="" loading="lazy"></div>
+      <div class="demo-foot"><b>图片揭开</b><span>从下往上揭开，900ms</span><button type="button" data-replay="demoClip">重放</button></div>
+    </div>
+    <div class="demo reveal" style="--d: 2">
+      <div class="demo-box fadebox" id="demoFade"><img class="graded on" alt="" loading="lazy"><img class="graded" alt="" loading="lazy"></div>
+      <div class="demo-foot"><b>交叉淡化</b><span>首屏视频、标签切换都用它，900ms</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. 素材 -->
+<section class="sec sec-tint" id="assets">
+  <header class="sec-head reveal">
+    <span class="kicker">06 · 素材精选</span>
+    <h2 class="h2">76 个候选，按行业挑好了</h2>
+    <p class="sub">全部来自 Pexels / Unsplash / Pixabay / Mixkit，可商用、无需署名；已避开可识别人脸、商标和店名。现在是直接引用图库链接预览，<b>上线前要下载后放到我们自己的服务器</b>。</p>
+  </header>
+  <div class="tabs reveal" id="assetTabs" role="tablist" aria-label="行业"></div>
+  <div class="asset-grid" id="assetGrid"></div>
+</section>
+
+<!-- 8. 分镜 -->
+<section class="sec" id="story">
+  <header class="sec-head reveal">
+    <span class="kicker">07 · 首页分镜</span>
+    <h2 class="h2">7 屏，电脑端和手机端分别怎么摆</h2>
+    <p class="sub">灰块是文字，暖色块是照片或视频，白卡是界面，深色是手机框。手机端全程底部常驻"聊聊我的店"按钮，首页不弹窗。</p>
+  </header>
+  <div class="story" id="storyList"></div>
+</section>
+
+<!-- 9. 技术与版权 -->
+<section class="sec sec-dark" id="tech">
+  <header class="sec-head reveal">
+    <span class="kicker">08 · 技术与版权</span>
+    <h2 class="h2">怎么做、哪些坑先避开</h2>
+  </header>
+  <div class="tech-grid">
+    <div class="tech reveal"><h3>技术组合</h3><p>Vite + React + Tailwind，动效只用 Motion 一个库，轮播用 Embla。以后真有"滚动钉住"的复杂段落再加 GSAP。全是开源可商用。</p></div>
+    <div class="tech reveal" style="--d: 1"><h3>微信里的视频</h3><p>安卓微信能否静音自动播放，各方说法矛盾、无法确认。做法：先显示封面图，能播就播，播不了等用户第一次触摸再播。首屏在只有封面图时也必须好看。</p></div>
+    <div class="tech reveal" style="--d: 2"><h3>素材版权</h3><p>默认只用 Pexels、Unsplash（非 Plus）、Pixabay、Mixkit 免费款；不用可识别人脸、商标、店名；每个素材记一条授权台账。字体用思源这类开源字体，自托管。</p></div>
+    <div class="tech reveal" style="--d: 3"><h3>上线前必须做</h3><p>素材下载后放到自己备案过的服务器（不直接引用图库链接，小程序也要求备案域名）；视频逐条看完整片，确认中途没出现人脸或文字；字体按子集裁剪。</p></div>
+  </div>
+  <div class="confirm reveal">
+    <p>方向确认 OK，就按这张板开始搭首页。<br>小程序演示位先用占位，后续再补真实设计。</p>
+  </div>
+</section>
+
+</main>
+
+<a class="mobile-cta" href="#tech">聊聊我的店</a>
+
+<script src="app.js"></script>
+</body>
+</html>

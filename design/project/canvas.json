@@ -1,0 +1,53 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-11-28T12:30:00Z"},
+  "title": "工作台设计原型",
+  "launch": {"view": "canvas", "page": "workbench"},
+  "pages": [
+    {"id": "workbench", "name": "工作台"},
+    {"id": "showcase", "name": "案例商城"},
+    {"id": "coffee", "name": "商户 · 山野咖啡"},
+    {"id": "salon", "name": "商户 · 青禾美甲"}
+  ],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 1720, "title": "工作台 · 运营总览", "page": "workbench", "expand": "fill", "is_interactive": true},
+    "Merchant.dc.html": {"x": 1520, "y": 0, "w": 1440, "h": 1520, "title": "工作台 · 商户详情（山野咖啡）", "page": "workbench", "expand": "fill", "is_interactive": true},
+    "Sites.dc.html": {"x": 0, "y": 1840, "w": 1440, "h": 1080, "title": "工作台 · 官网", "page": "workbench", "expand": "fill", "is_interactive": true},
+    "Minis.dc.html": {"x": 1520, "y": 1840, "w": 1440, "h": 1420, "title": "工作台 · 小程序", "page": "workbench", "expand": "fill", "is_interactive": true},
+    "Servers.dc.html": {"x": 0, "y": 3380, "w": 1440, "h": 1040, "title": "工作台 · 服务器", "page": "workbench", "expand": "fill", "is_interactive": true},
+    "Traffic.dc.html": {"x": 1520, "y": 3380, "w": 1440, "h": 1300, "title": "工作台 · 访问分析", "page": "workbench", "expand": "fill", "is_interactive": true},
+    "Features.dc.html": {"x": 0, "y": 4800, "w": 1440, "h": 1320, "title": "工作台 · 功能配置", "page": "workbench", "expand": "fill", "is_interactive": true},
+    "OpsLog.dc.html": {"x": 1520, "y": 4800, "w": 1440, "h": 1240, "title": "工作台 · 运维日志", "page": "workbench", "expand": "fill", "is_interactive": true},
+    "Alerts.dc.html": {"x": 0, "y": 6240, "w": 1440, "h": 1080, "title": "工作台 · 告警", "page": "workbench", "expand": "fill", "is_interactive": true},
+    "Showcase.dc.html": {"x": 0, "y": 0, "w": 1440, "h": 5080, "title": "案例商城 · 首页", "page": "showcase", "expand": "fill", "is_interactive": true},
+    "Showcase-Phone.dc.html": {"x": 1520, "y": 0, "w": 390, "h": 844, "title": "案例商城 · 手机上看（可上下滑）", "page": "showcase", "radius": 40, "is_interactive": true},
+    "Coffee-Mini.dc.html": {"x": 0, "y": 0, "w": 390, "h": 844, "title": "山野咖啡 · 点单小程序", "page": "coffee", "radius": 40},
+    "Coffee-Admin.dc.html": {"x": 470, "y": 0, "w": 1440, "h": 980, "title": "山野咖啡 · 出杯台后台", "page": "coffee", "expand": "fill"},
+    "Salon-Mini.dc.html": {"x": 0, "y": 0, "w": 390, "h": 844, "title": "青禾美甲 · 预约小程序", "page": "salon", "radius": 40},
+    "Salon-Admin.dc.html": {"x": 470, "y": 0, "w": 1440, "h": 1000, "title": "青禾美甲 · 排班后台", "page": "salon", "expand": "fill"}
+  },
+  "order": [
+    "Main.dc.html",
+    "Merchant.dc.html",
+    "Sites.dc.html",
+    "Minis.dc.html",
+    "Servers.dc.html",
+    "Traffic.dc.html",
+    "Features.dc.html",
+    "OpsLog.dc.html",
+    "Alerts.dc.html",
+    "Showcase.dc.html",
+    "Showcase-Phone.dc.html",
+    "Coffee-Mini.dc.html",
+    "Coffee-Admin.dc.html",
+    "Salon-Mini.dc.html",
+    "Salon-Admin.dc.html"
+  ],
+  "notes": {
+    "coffeeTitle": {"x": 0, "y": -300, "text": "山野咖啡：前台功能 ↔ 后台模块一一对应", "kind": "title1", "maxW": 1910, "page": "coffee"},
+    "coffeeNote": {"x": 1990, "y": 0, "w": 380, "fill": "orange", "size": "m", "page": "coffee", "text": "前台 → 后台\n· 到店自取 + 排号 → 出杯看板（首页）\n· 前面还有几杯 → 制作中/待取 实时列\n· 今日限定 / 售罄 → 售罄开关\n· 储值卡 → 储值与充值记录\n\n后台首页给吧台用：深色、大字、远看清楚。没有模板化的数据大屏。"},
+    "salonTitle": {"x": 0, "y": -300, "text": "青禾美甲：前台功能 ↔ 后台模块一一对应", "kind": "title1", "maxW": 1910, "page": "salon"},
+    "salonNote": {"x": 1990, "y": 0, "w": 380, "fill": "pink", "size": "m", "page": "salon", "text": "前台 → 后台\n· 选技师 → 技师列 + 技师档案\n· 选时间段 → 排班时间轴（首页）\n· 作品集 → 作品上传（按技师）\n· 会员卡次数 → 会员卡到期提醒\n\n和山野咖啡的后台对比：导航位置、首页、模块全不同。互换 logo 和颜色也套不上，这才不是换皮。"}
+  },
+  "designSystems": []
+}
