@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import { AnimatePresence, motion } from 'motion/react';
 import { img } from '../data/media.js';
 import { DeviceCtx } from '../minis/kit.jsx';
-import { playVideo } from '../components/playVideo.js';
+import { playVideo, useVideoSrc } from '../components/playVideo.js';
 
 /**
  * 演示官网的通用部件：站内翻页、滚动容器、宽窄判断、滚动进场、提示条。
@@ -119,12 +119,14 @@ export function useToast() {
 export function BgVideo({ src, poster, className = '' }) {
   const { preview } = useSite();
   const ref = useRef(null);
+  // 手机上整段下载一次、从内存循环播放，避免反复下载（见 components/playVideo.js）
+  const play = useVideoSrc(preview ? undefined : src);
   useEffect(() => {
-    // 微信里要借 JSBridge 才能自动播放，见 components/playVideo.js
-    playVideo(ref.current);
-  }, [src]);
+    // 微信里要借 JSBridge 才能自动播放
+    if (play) playVideo(ref.current);
+  }, [play]);
   if (preview || !src) return <img className={className} src={poster} alt="" />;
-  return <video ref={ref} className={className} src={src} poster={poster} muted playsInline loop autoPlay preload="metadata" webkit-playsinline="true" x5-playsinline="true" />;
+  return <video ref={ref} className={className} src={play} poster={poster} muted playsInline loop autoPlay preload="metadata" webkit-playsinline="true" x5-playsinline="true" />;
 }
 
 export function Arrow({ size = 16 }) {

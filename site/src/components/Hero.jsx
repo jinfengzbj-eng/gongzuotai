@@ -5,7 +5,7 @@ import { MEDIA, img } from '../data/media.js';
 import { EASE } from './ui.jsx';
 import { MiniThumb } from '../minis/Device.jsx';
 import { useMini } from '../minis/Viewer.jsx';
-import { playVideo, onWechatReady } from './playVideo.js';
+import { playVideo, onWechatReady, videoSrc } from './playVideo.js';
 
 const DUR = 6500;
 const PORTRAIT_Q = '(max-aspect-ratio: 1/1)';
@@ -60,12 +60,18 @@ export default function Hero() {
     return () => io.disconnect();
   }, []);
 
-  // 预加载下一段：iPhone 只 load() 不会真的下载，所以悄悄播一下、开始播了就停（缓冲会留着）
+  // 预加载下一段：iPhone 只 load() 不会真的下载，所以悄悄播一下、开始播了就停（缓冲会留着）。
+  // 手机上 videoSrc 会先把整段下载到内存，之后循环、切换都不再走网络
   const warm = (el, url) => {
     if (!el || !url || el.dataset.src === url) return;
-    el.dataset.src = url; el.src = url;
-    el.addEventListener('playing', () => { if (wantRef.current !== el) el.pause(); }, { once: true });
-    playVideo(el);
+    const put = (src) => {
+      if (wantRef.current === el || el.dataset.src === url) return; // 已经被主流程接手了
+      el.dataset.src = url; el.src = src;
+      el.addEventListener('playing', () => { if (wantRef.current !== el) el.pause(); }, { once: true });
+      playVideo(el);
+    };
+    const s = videoSrc(url);
+    if (typeof s === 'string') put(s); else s.then(put);
   };
 
   // 加载并交叉淡化到当前行业的视频：
@@ -94,7 +100,6 @@ export default function Hero() {
     let cancelled = false;
     let preloadTimer;
     wantRef.current = v;
-    if (v.dataset.src !== url) { v.dataset.src = url; v.src = url; }
     const go = () => {
       if (cancelled) return;
       slotRef.current = target;
@@ -108,11 +113,22 @@ export default function Hero() {
       }, 1000);
     };
     // 先 play() 再等它真的播起来：被浏览器拦下时封面图留着，不会露出一帧定格画面
-    if (inViewRef.current) playVideo(v);
-    if (!v.paused && v.readyState >= 3) go();
+    const ready = (src) => {
+      if (cancelled) return;
+      if (src && v.dataset.src !== url) { v.dataset.src = url; v.src = src; }
+      if (inViewRef.current) playVideo(v);
+      if (!v.paused && v.readyState >= 3) go();
+      else {
+        // 要从网上现下的先露出新封面；已经在内存里的（手机）马上就能播，直接交叉淡化
+        if (!firstRef.current && v.readyState < 3 && !v.src.startsWith('blob:')) setOn(-1);
+        v.addEventListener('playing', go, { once: true });
+      }
+    };
+    if (v.dataset.src === url) ready(null);
     else {
-      if (!firstRef.current && v.readyState < 3) setOn(-1);
-      v.addEventListener('playing', go, { once: true });
+      const s = videoSrc(url);
+      if (typeof s === 'string') ready(s);
+      else { if (!firstRef.current) setOn(-1); s.then(ready); }
     }
     return () => { cancelled = true; clearTimeout(preloadTimer); v.removeEventListener('playing', go); };
   }, [idx, portrait]);
