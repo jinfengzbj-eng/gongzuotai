@@ -21,11 +21,11 @@ export default function Steps() {
   }, []);
 
   return (
-    <section className="sec sec-night" id="steps" aria-label="怎么开始" ref={secRef}>
+    <section className="sec sec-night" id="steps" aria-label="合作流程" ref={secRef}>
       <div className="wrap">
         <Reveal className="sec-head">
-          <span className="kicker">怎么开始</span>
-          <h2 className="h2"><span className="ph">三步上线，</span><span className="soft">你要做的很少。</span></h2>
+          <span className="kicker">合作流程</span>
+          <h2 className="h2"><span className="ph">三步交付上线，</span><span className="soft">全程不用你费心。</span></h2>
         </Reveal>
         <div className="steps" ref={ref} role="list">
           <div className="steps-line" aria-hidden="true">

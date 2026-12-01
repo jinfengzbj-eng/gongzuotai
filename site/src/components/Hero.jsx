@@ -157,21 +157,21 @@ export default function Hero() {
       <div className="hero-in">
         <div className="hero-copy">
           <motion.span className="eyebrow" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE }}>
-            给小店做小程序和官网
+            实体门店 · 本地服务 · 企业品牌通用
           </motion.span>
           <h1 className="display">
-            <span className="line"><motion.span {...lineIn(0)}>让每一家小店，</motion.span></span>
-            <span className="line"><motion.span {...lineIn(1)}>在手机里也好看。</motion.span></span>
+            <span className="line"><motion.span {...lineIn(0)}>不限行业，按需定制，</motion.span></span>
+            <span className="line"><motion.span {...lineIn(1)}>做专属于你的小程序与官网。</motion.span></span>
           </h1>
           <motion.p className="lede" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.45 }}>
-            小程序、官网，连同你自己每天用的后台，都按你的店单独设计。注册、审核、备案，我们代办。
+            线上下单、到店预约、品牌展示与日常管理后台，全按你的经营方式单独设计；微信认证、审核、备案一站式代办。
           </motion.p>
           <motion.div className="ctas" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.58 }}>
-            <a className="btn btn-light" href="#cases">看看做过的店</a>
-            <a className="btn btn-ghost" href="#contact">聊聊我的店</a>
+            <a className="btn btn-light" href="#cases">浏览行业样板</a>
+            <a className="btn btn-ghost" href="#contact">聊聊我的需求</a>
           </motion.div>
           <motion.button type="button" className="hero-try" onClick={(e) => mini.open(set.key, e.currentTarget)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.7 }}>
-            试一下{set.shop}的小程序
+            在线试玩样板 · {set.shop}
             <span className="ph-ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg></span>
           </motion.button>
         </div>
@@ -180,7 +180,7 @@ export default function Hero() {
           <div className="hero-phone-btn">
             <button type="button" className="hero-hit" onClick={(e) => mini.open(set.key, e.currentTarget.parentElement.querySelector('.phone'))} aria-label={'打开' + set.shop + '的演示小程序'} />
             <MiniThumb app={set.key} lazy />
-            <span className="open-pill">点开试试 · {set.shop}<i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg></i></span>
+            <span className="open-pill">在线试玩样板 · {set.shop}<i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg></i></span>
           </div>
         </motion.div>
       </div>
@@ -192,6 +192,11 @@ export default function Hero() {
             <span className="rail-bar"><i key={i === idx ? 'a' + idx : 'b'} /></span>
           </button>
         ))}
+        {/* 尾项：不在上面四类的行业，直接去联系区 */}
+        <a className="rail-item rail-more" href="#contact">
+          <span>更多行业定制 →</span>
+          <span className="rail-bar" />
+        </a>
       </div>
     </section>
   );

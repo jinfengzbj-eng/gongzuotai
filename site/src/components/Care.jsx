@@ -20,14 +20,14 @@ function Viz({ k }) {
       <div className="viz progress">
         <div className="prow done"><span>材料预检</span><Bar to={1} /><em>✓ 完成</em></div>
         <div className="prow"><span>提交管局</span><Bar to={0.62} delay={0.2} /><em>审核中</em></div>
-        <div className="prow"><span>人脸核验</span><Bar to={0.3} delay={0.4} /><em>等你扫一下</em></div>
+        <div className="prow"><span>人脸核验</span><Bar to={0.3} delay={0.4} /><em>手机扫码即可</em></div>
       </div>
     );
   }
   if (k === 'chat') {
     const msgs = [
-      ['me', '明天开始桂花拿铁改成 28 元'],
-      ['us', '好的，今晚打烊后改好，改完截图给你看'],
+      ['me', '最近有新活动，首页帮我加个展示栏'],
+      ['us', '好的，今晚调好版面，改完发截图给你确认'],
       ['us', '已改好 ✓'],
     ];
     return (
@@ -43,11 +43,11 @@ function Viz({ k }) {
   const rows = {
     review: [['提交审核 · v1.2', true], ['审核通过 · 已发布', true]],
     cert: [['SSL 证书 · 12 月 1 日自动续签', true], ['域名 · 已续 1 年', true]],
-    ops: [['14:20 下单变慢 → 已扩容恢复', true]],
+    ops: [['高峰访问激增 → 已自动扩容保障', true]],
   }[k];
   return (
     <div className="viz status">
-      {k === 'ops' && <div className="srow"><span className="pulse" />运行正常 · 今天自动处理 31 件</div>}
+      {k === 'ops' && <div className="srow"><span className="pulse" />运行正常 · 全天实时状态巡检中</div>}
       {rows.map(([t], i) => (
         <motion.div key={i} className="srow" initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={inView} transition={{ duration: 0.5, ease: EASE, delay: 0.2 + i * 0.15 }}>
           <span className="ok">✓</span>{t}
@@ -61,11 +61,11 @@ export default function Care() {
   const secRef = useRef(null);
   useAmbient(secRef, 'stay-01');
   return (
-    <section className="sec sec-tint" id="care" aria-label="我们管的事" ref={secRef}>
+    <section className="sec sec-tint" id="care" aria-label="代办服务" ref={secRef}>
       <div className="wrap">
         <Reveal className="sec-head">
-          <span className="kicker">麻烦事交给我们</span>
-          <h2 className="h2"><span className="ph">你开店，</span><span className="soft">剩下的我们盯着。</span></h2>
+          <span className="kicker">代办服务</span>
+          <h2 className="h2"><span className="ph">你只管专注经营，</span><span className="soft">繁琐手续与维护交给我们。</span></h2>
         </Reveal>
         <div className="bento">
           {CARE.map((c, i) => (

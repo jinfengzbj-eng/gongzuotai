@@ -74,16 +74,19 @@ button { font: inherit; color: inherit; }
 .hero-in { position: relative; z-index: 2; width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 120px var(--gutter) 36px; display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; }
 .hero-copy { max-width: 660px; display: flex; flex-direction: column; gap: 22px; }
 .eyebrow { align-self: flex-start; font-size: 13px; letter-spacing: .12em; padding: 6px 14px; border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.display { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(38px, 6.2vw, 78px); line-height: 1.18; letter-spacing: .01em; text-shadow: 0 2px 24px rgba(0, 0, 0, .25); }
+/* 主标题第二行有 13 个字，字号按「13 个字放进标题区宽度（最宽 660px）」来定，保证两行显示 */
+.display { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(24px, 3.75vw, 48px); line-height: 1.18; letter-spacing: .01em; text-shadow: 0 2px 24px rgba(0, 0, 0, .25); }
 .display .line { display: block; overflow: hidden; padding-bottom: .04em; }
 .display .line > span { display: inline-block; }
 .lede { margin: 0; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.8; color: rgba(255, 255, 255, .86); max-width: 540px; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
 .hero-phone { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 6px; }
 .phone-note { font-size: 12px; color: rgba(255, 255, 255, .72); letter-spacing: .04em; }
-.hero-rail { position: relative; z-index: 2; width: 100%; max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 0 var(--gutter) 26px; }
+.hero-rail { position: relative; z-index: 2; width: 100%; max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; padding: 0 var(--gutter) 26px; }
 .rail-item { background: none; border: 0; padding: 0; color: rgba(255, 255, 255, .6); text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; font-size: 13px; min-height: 44px; transition: color .3s var(--ease); }
 .rail-item[aria-selected="true"] { color: #fff; }
+.rail-more { text-decoration: none; }
+.rail-more:hover { color: #fff; }
 .rail-bar { height: 2px; background: rgba(255, 255, 255, .25); border-radius: 2px; overflow: hidden; }
 .rail-bar i { display: block; height: 100%; width: 0; background: #fff; }
 .rail-item[aria-selected="true"] .rail-bar i { animation: fill var(--dur, 6500ms) linear forwards; }
@@ -212,7 +215,7 @@ button { font: inherit; color: inherit; }
 .t-icp { grid-column: span 3; } .t-chat { grid-column: span 3; } .t-review { grid-column: span 2; } .t-cert { grid-column: span 2; } .t-ops { grid-column: span 2; }
 .viz { margin-top: auto; padding-top: 18px; }
 .progress { display: flex; flex-direction: column; gap: 10px; }
-.prow { display: grid; grid-template-columns: 92px 1fr 64px; gap: 12px; align-items: center; font-size: 13px; }
+.prow { display: grid; grid-template-columns: 92px 1fr 76px; gap: 12px; align-items: center; font-size: 13px; } /* 右栏放得下 6 个字（手机扫码即可） */
 .ptrack { height: 6px; border-radius: 3px; background: var(--paper-2); overflow: hidden; }
 .ptrack i { display: block; height: 100%; border-radius: 3px; background: var(--ink); transform-origin: left; }
 .prow em { font-style: normal; font-size: 12px; color: var(--muted); text-align: right; }
@@ -353,7 +356,7 @@ main .sec { background: transparent; color: #F2F2F3; }
   .nav-links { font-size: 16px; gap: 36px; }
   .nav-cta { height: 46px; padding: 0 22px; font-size: 15px; }
   .hero-copy { max-width: 900px; gap: 28px; }
-  .display { font-size: clamp(78px, 4.3vw, 118px); }
+  .display { font-size: clamp(56px, 3.2vw, 66px); } /* 标题区最宽 900px，13 个字一行最大约 66px */
   .lede { font-size: 20px; max-width: 680px; }
   .eyebrow { font-size: 14px; }
   .btn { height: 58px; padding: 0 32px; font-size: 17px; }

@@ -16,11 +16,11 @@ export default function Features() {
   useAmbient(secRef, f.photo);
 
   return (
-    <section className="sec sec-tint" id="features" aria-label="能做什么" ref={secRef}>
+    <section className="sec sec-tint" id="features" aria-label="功能介绍" ref={secRef}>
       <div className="wrap">
         <Reveal className="sec-head">
-          <span className="kicker">能做什么</span>
-          <h2 className="h2"><span className="ph">先让人看到店，</span><span className="soft">再看到界面。</span></h2>
+          <span className="kicker">功能介绍</span>
+          <h2 className="h2"><span className="ph">需要什么就配什么，</span><span className="soft">不堆砌多余功能。</span></h2>
         </Reveal>
 
         <Reveal delay={0.05}>
@@ -74,7 +74,8 @@ export default function Features() {
           <div className="feature-text">
             <AnimatePresence mode="wait">
               <motion.div key={f.key} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.4, ease: EASE }} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                <h3>{f.title}</h3>
+                {/* 按逗号分成几段、每段不拆开：放不下时整段换行，不会把最后一两个字单独挤到下一行 */}
+                <h3>{f.title.split('，').map((s, i, a) => <span key={i} className="ph">{s}{i < a.length - 1 ? '，' : ''}</span>)}</h3>
                 <p>{f.desc}</p>
                 {f.try && (
                   <button type="button" className="feature-try" onClick={(e) => mini.open(f.try.mini, e.currentTarget, f.try.start)}>
@@ -84,7 +85,7 @@ export default function Features() {
                 )}
               </motion.div>
             </AnimatePresence>
-            <span className="feature-note">卡片里的店铺和数字均为演示</span>
+            <span className="feature-note">{f.note || '卡片里的店铺和数字均为演示'}</span>
           </div>
         </Reveal>
       </div>
