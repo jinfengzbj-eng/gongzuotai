@@ -51,12 +51,12 @@ export default function Gallery() {
   const next = useCallback(() => nudge(1), [nudge]);
 
   return (
-    <section className="sec" id="cases" aria-label="做过的店" ref={secRef}>
+    <section className="sec" id="cases" aria-label="定制案例" ref={secRef}>
       <div className="wrap">
         <Reveal className="sec-head">
-          <span className="kicker">做过的店</span>
-          <h2 className="h2"><span className="ph">一眼就能看出，</span><span className="soft">是哪家店。</span></h2>
-          <p className="sub">咖啡馆、美甲店、面馆、民宿……每一家的小程序和官网都是单独做的，颜色、结构、功能都跟着店走。</p>
+          <span className="kicker">定制案例</span>
+          <h2 className="h2"><span className="ph">不套千篇一律的模板，</span><span className="soft">每家都有自己的样子。</span></h2>
+          <p className="sub">从下单预约到品牌展示，小程序与官网都按你的需求定制。</p>
         </Reveal>
       </div>
 
@@ -73,7 +73,7 @@ export default function Gallery() {
                   <img className="graded" src={img(c.photo, 900)} alt={i < CASES.length ? c.shop + '（演示）门店氛围图' : ''} loading="lazy" />
                   <div className="grade-layer" />
                   <div className="case-shade" />
-                  <span className="demo-tag">演示</span>
+                  <span className="demo-tag">样板</span>
                   <div className="case-device">
                     {isWeb ? <WebThumb app={key} /> : <MiniThumb app={key} size="sm" lazy />}
                   </div>
@@ -98,7 +98,7 @@ export default function Gallery() {
 
       <div className="wrap">
         <div className="gallery-foot">
-          <p>以上为演示店铺，用于展示设计方向；真实案例上线后替换。</p>
+          <p>点击卡片可查看样板细节；未列出的其他行业，同样支持一对一按需定制。</p>
           <div className="arrows">
             <button type="button" className="arrow" onClick={prev} aria-label="上一家"><Arrow dir="left" /></button>
             <button type="button" className="arrow" onClick={next} aria-label="下一家"><Arrow /></button>

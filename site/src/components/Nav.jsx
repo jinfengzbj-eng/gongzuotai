@@ -24,16 +24,16 @@ export default function Nav() {
         <div className="nav-in">
           <a className="logo" href="#top">{BRAND}</a>
           <nav className="nav-links" aria-label="主导航">
-            <a href="#cases">做过的店</a>
-            <a href="#features">能做什么</a>
-            <a href="#admin">后台</a>
-            <a href="#care">我们管的事</a>
-            <a href="#steps">怎么开始</a>
+            <a href="#cases">定制案例</a>
+            <a href="#features">功能介绍</a>
+            <a href="#admin">管理后台</a>
+            <a href="#care">代办服务</a>
+            <a href="#steps">合作流程</a>
           </nav>
-          <a className="btn nav-cta" href="#contact">聊聊我的店</a>
+          <a className="btn nav-cta" href="#contact">免费获取方案</a>
         </div>
       </header>
-      <a className={'mobile-cta' + (showCta ? ' show' : '')} href="#contact">聊聊我的店</a>
+      <a className={'mobile-cta' + (showCta ? ' show' : '')} href="#contact">免费获取方案</a>
     </>
   );
 }

@@ -44,25 +44,25 @@ export default function Admins() {
     transition: { duration: 0.9, ease: EASE },
   });
   return (
-    <section className="sec" id="admin" aria-label="后台" ref={secRef}>
+    <section className="sec" id="admin" aria-label="管理后台" ref={secRef}>
       <div className="wrap">
         <Reveal className="sec-head">
-          <span className="kicker">你自己用的后台</span>
-          <h2 className="h2"><span className="ph">后台，</span><span className="ph">也是照你的店做的。</span></h2>
-          <p className="sub">咖啡店的店员盯着出杯，美甲店的老板盯着排班。所以两家后台打开的第一屏完全不一样。</p>
+          <span className="kicker">管理后台</span>
+          <h2 className="h2"><span className="ph">没有复杂难懂的操作，</span><span className="ph">轻松上手无门槛。</span></h2>
+          <p className="sub">改商品、接订单、调排期、看留资，后台界面全按你的工作习惯精简定制。</p>
         </Reveal>
         <div className="admins">
           <motion.div className="admin" {...side(-48)}>
             <img className="graded" src={img('coffee-05', 1400)} alt="" loading="lazy" />
             <div className="admin-shade" />
             <CoffeePanel />
-            <div className="admin-cap"><b>山野咖啡</b><span>首页是出杯看板 · 深色大字，吧台隔两米也看得清</span></div>
+            <div className="admin-cap"><b>山野咖啡</b><span>点单类后台样板 · 实时同步进度，点击即可出单</span></div>
           </motion.div>
           <motion.div className="admin" {...side(48)}>
             <img className="graded" src={img('nail-03', 1400)} alt="" loading="lazy" />
             <div className="admin-shade" />
             <SalonPanel />
-            <div className="admin-cap"><b>青禾美甲</b><span>首页是技师排班 · 谁几点有空一眼看完</span></div>
+            <div className="admin-cap"><b>青禾美甲</b><span>预约类后台样板 · 直观管理档期，改期调班更顺手</span></div>
           </motion.div>
         </div>
       </div>

@@ -21,16 +21,16 @@ export default function Closing() {
         <div className="closing-shade" />
       </div>
       <div className="closing-in">
-        <Reveal as="h2">把你的店，<br /><span className="ph">交给我们</span><span className="ph">做得好看一点。</span></Reveal>
-        <Reveal as="p" delay={0.1}>先聊聊你的店，我们给你一份方案和手机上能点的预览。[收费方式待定]</Reveal>
+        <Reveal as="h2">从一次简单沟通开始，<br /><span className="ph">做好你的</span><span className="ph">小程序与官网。</span></Reveal>
+        <Reveal as="p" delay={0.1}>不用准备复杂资料，告诉我们你想实现什么，报价清晰实惠。</Reveal>
         <Reveal className="closing-row" delay={0.2}>
           <div>
-            <button type="button" className="btn btn-light" title="预约入口待接入（表单 / 企业微信 / 电话）">预约聊一聊</button>
-            <small>[预约入口待接入]</small>
+            <button type="button" className="btn btn-light" title="预约入口待接入（表单 / 企业微信 / 电话）">聊聊我的需求</button>
+            <small>一对一沟通，透明无套路</small>
           </div>
           <div>
             <div className="qr">[微信二维码]</div>
-            <small>扫码加微信，发语音也行</small>
+            <small>扫码加微信，沟通更直接</small>
           </div>
         </Reveal>
       </div>

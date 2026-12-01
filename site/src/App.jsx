@@ -28,12 +28,12 @@ export default function App() {
         </main>
         <footer className="footer">
           <div className="footer-in">
-            <span>{BRAND} · 给小店做小程序和官网</span>
-            <span>页面中的店铺均为演示，图片视频来自 Pexels / Unsplash / Pixabay / Mixkit</span>
+            <span>{BRAND} · 小程序与品牌官网按需定制</span>
+            <span>© 2026 {BRAND} · 覆盖实体门店、本地服务与企业品牌定制开发</span>
             {/* 备案号随部署的域名走，打包时用 VITE_ICP 传入（见 README「部署」） */}
             {import.meta.env.VITE_ICP
               ? <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{import.meta.env.VITE_ICP}</a>
-              : <span>[ICP 备案号]</span>}
+              : <span>ICP 备案接入中</span>}
           </div>
         </footer>
       </div>
