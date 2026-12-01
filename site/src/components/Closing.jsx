@@ -24,13 +24,10 @@ export default function Closing() {
         <Reveal as="h2">从一次简单沟通开始，<br /><span className="ph">做好你的</span><span className="ph">小程序与官网。</span></Reveal>
         <Reveal as="p" delay={0.1}>不用准备复杂资料，告诉我们你想实现什么，报价清晰实惠。</Reveal>
         <Reveal className="closing-row" delay={0.2}>
-          <div>
-            <button type="button" className="btn btn-light" title="预约入口待接入（表单 / 企业微信 / 电话）">聊聊我的需求</button>
-            <small>一对一沟通，透明无套路</small>
-          </div>
-          <div>
-            <div className="qr">[微信二维码]</div>
-            <small>扫码加微信，沟通更直接</small>
+          <div className="closing-qr">
+            {/* 联系人微信的"加好友"二维码（从微信"我的二维码"截图里裁出来的，换人时替换这张图） */}
+            <img className="qr" src="/media/wechat-qr.png" alt="微信二维码：扫码添加微信" width="672" height="672" loading="lazy" />
+            <small>扫码添加微信，请说明来意</small>
           </div>
         </Reveal>
       </div>

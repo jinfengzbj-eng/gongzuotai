@@ -30,10 +30,8 @@ export default function App() {
           <div className="footer-in">
             <span>{BRAND} · 小程序与品牌官网按需定制</span>
             <span>© 2026 {BRAND} · 覆盖实体门店、本地服务与企业品牌定制开发</span>
-            {/* 备案号随部署的域名走，打包时用 VITE_ICP 传入（见 README「部署」） */}
-            {import.meta.env.VITE_ICP
-              ? <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{import.meta.env.VITE_ICP}</a>
-              : <span>ICP 备案接入中</span>}
+            {/* 备案号：网站挂在 jhjhwl.cn 下，显示这个域名的备案号；换到别的域名部署时，打包用 VITE_ICP 传那个域名的 */}
+            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{import.meta.env.VITE_ICP || '浙ICP备19005155号-1'}</a>
           </div>
         </footer>
       </div>
