@@ -231,11 +231,12 @@ button { font: inherit; color: inherit; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(12, 163, 12, .45); } 100% { box-shadow: 0 0 0 12px rgba(12, 163, 12, 0); } }
 
 /* ============ steps ============ */
-.steps { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
-.steps-line { position: absolute; left: 0; right: 0; top: 40px; height: 2px; background: rgba(255, 255, 255, .12); }
-.steps-line i { position: absolute; inset: 0; background: #FFFFFF; transform-origin: left; }
+/* 圆之间用一段段连线连起来，线停在圆外 16px，不穿过圆；--n 是圆的直径，--gap 是两步之间的间距 */
+.steps { --n: 80px; --gap: clamp(20px, 3vw, 48px); position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.step-link { position: absolute; top: calc(var(--n) / 2 - 1px); left: calc(var(--n) + 16px); right: calc(16px - var(--gap)); height: 2px; border-radius: 1px; background: rgba(255, 255, 255, .12); overflow: hidden; pointer-events: none; }
+.step-link i { position: absolute; inset: 0; background: #FFFFFF; transform-origin: left; }
 .step { position: relative; display: flex; flex-direction: column; gap: 12px; }
-.step-n { width: 80px; height: 80px; border-radius: 40px; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 34px; font-weight: 700; background: var(--night-2); border: 1.5px solid rgba(255, 255, 255, .18); color: #F2F2F3; position: relative; z-index: 1; }
+.step-n { width: var(--n); height: var(--n); border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 34px; font-weight: 700; background: var(--night-2); border: 1.5px solid rgba(255, 255, 255, .18); color: #F2F2F3; position: relative; z-index: 1; }
 .step h3 { margin: 8px 0 0; font-family: var(--serif); font-size: 24px; font-weight: 600; }
 .step p { margin: 0; font-size: 15px; color: #A1A1A8; }
 .step p b { color: #F2F2F3; font-weight: 600; }
@@ -271,9 +272,9 @@ button { font: inherit; color: inherit; }
   .hero-phone { display: none; }
   .nav-links { display: none; }
   .admins { grid-template-columns: 1fr; }
-  .steps { grid-template-columns: 1fr; gap: 32px; }
-  .steps-line { left: 39px; right: auto; top: 40px; bottom: 40px; width: 2px; height: auto; }
-  .steps-line i { transform-origin: top; }
+  .steps { --gap: 32px; grid-template-columns: 1fr; }
+  .step-link { top: calc(var(--n) + 14px); bottom: calc(14px - var(--gap)); left: calc(var(--n) / 2 - 1px); right: auto; width: 2px; height: auto; }
+  .step-link i { transform-origin: top; }
   .step { flex-direction: row; align-items: flex-start; gap: 20px; }
   .step-body { display: flex; flex-direction: column; gap: 8px; }
   .step h3 { margin-top: 16px; }
@@ -369,8 +370,8 @@ main .sec { background: transparent; color: #F2F2F3; }
   .tile h3 { font-size: 28px; }
   .case-meta h3 { font-size: 26px; }
   .tab { height: 50px; padding: 0 26px; font-size: 16px; }
-  .step-n { width: 96px; height: 96px; border-radius: 48px; font-size: 40px; }
-  .steps-line { top: 48px; }
+  .steps { --n: 96px; }
+  .step-n { font-size: 40px; }
   .step h3 { font-size: 30px; }
   .closing h2 { font-size: clamp(66px, 3.6vw, 100px); }
   .closing p { font-size: 19px; max-width: 640px; }
