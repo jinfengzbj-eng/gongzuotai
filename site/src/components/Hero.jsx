@@ -5,6 +5,7 @@ import { MEDIA, img } from '../data/media.js';
 import { EASE } from './ui.jsx';
 import { MiniThumb } from '../minis/Device.jsx';
 import { useMini } from '../minis/Viewer.jsx';
+import { playVideo, onWechatReady } from './playVideo.js';
 
 const DUR = 6500;
 const PORTRAIT_Q = '(max-aspect-ratio: 1/1)';
@@ -32,6 +33,8 @@ export default function Hero() {
   const heroRef = useRef(null);
   const vids = [useRef(null), useRef(null)];
   const slotRef = useRef(0); // 当前正在显示的是哪一个 video 元素
+  const wantRef = useRef(null); // 当前应该在播的 video 元素（这一格没视频时为 null）
+  const inViewRef = useRef(true);
   const firstRef = useRef(true);
   const [on, setOn] = useState(-1); // -1 = 视频还没就绪，先显示封面图
   const [idx, setIdx] = useState(0);
@@ -57,36 +60,43 @@ export default function Hero() {
     return () => io.disconnect();
   }, []);
 
+  // 预加载下一段：iPhone 只 load() 不会真的下载，所以悄悄播一下、开始播了就停（缓冲会留着）
+  const warm = (el, url) => {
+    if (!el || !url || el.dataset.src === url) return;
+    el.dataset.src = url; el.src = url;
+    el.addEventListener('playing', () => { if (wantRef.current !== el) el.pause(); }, { once: true });
+    playVideo(el);
+  };
+
   // 加载并交叉淡化到当前行业的视频：
-  // 下一段已预加载好 → 直接交叉淡化；还没好 → 先淡出旧视频露出新封面，视频就绪后再淡入
+  // 下一段已缓冲好 → 直接交叉淡化；还没好 → 先淡出旧视频露出新封面，视频真正开始播了再淡入
   useEffect(() => {
     const urlOf = (s) => { const id = portrait ? s.port : s.land; return id ? MEDIA[id]?.url : undefined; };
     const url = urlOf(HERO_SETS[idx]);
+    const nextUrl = urlOf(HERO_SETS[(idx + 1) % HERO_SETS.length]);
     const target = firstRef.current ? 0 : 1 - slotRef.current;
     const v = vids[target].current;
     const other = vids[1 - target].current;
     if (!v) return undefined;
     if (!url) {
       // 这一格没有视频：淡出当前视频，只留封面静图慢推
+      wantRef.current = null;
       setOn(-1);
       const cur = vids[slotRef.current].current;
       const spare = vids[1 - slotRef.current].current;
       const t = setTimeout(() => {
         if (cur) cur.pause();
         // 静图期间把下一段视频预加载到空闲的那个 video 里
-        const nextUrl = urlOf(HERO_SETS[(idx + 1) % HERO_SETS.length]);
-        if (spare && nextUrl && spare.dataset.src !== nextUrl) { spare.dataset.src = nextUrl; spare.muted = true; spare.src = nextUrl; spare.load(); }
+        warm(spare, nextUrl);
       }, 1000);
       return () => clearTimeout(t);
     }
     let cancelled = false;
     let preloadTimer;
+    wantRef.current = v;
     if (v.dataset.src !== url) { v.dataset.src = url; v.src = url; }
-    v.muted = true; v.defaultMuted = true;
     const go = () => {
       if (cancelled) return;
-      const p = v.play();
-      if (p && p.catch) p.catch(() => {});
       slotRef.current = target;
       setOn(target);
       firstRef.current = false;
@@ -94,16 +104,17 @@ export default function Hero() {
       preloadTimer = setTimeout(() => {
         if (!other || cancelled) return;
         other.pause();
-        const nextUrl = urlOf(HERO_SETS[(idx + 1) % HERO_SETS.length]);
-        if (nextUrl && other.dataset.src !== nextUrl) { other.dataset.src = nextUrl; other.muted = true; other.src = nextUrl; other.load(); }
+        warm(other, nextUrl);
       }, 1000);
     };
-    if (v.readyState >= 3) go();
+    // 先 play() 再等它真的播起来：被浏览器拦下时封面图留着，不会露出一帧定格画面
+    if (inViewRef.current) playVideo(v);
+    if (!v.paused && v.readyState >= 3) go();
     else {
-      if (!firstRef.current) setOn(-1);
-      v.addEventListener('canplay', go, { once: true });
+      if (!firstRef.current && v.readyState < 3) setOn(-1);
+      v.addEventListener('playing', go, { once: true });
     }
-    return () => { cancelled = true; clearTimeout(preloadTimer); v.removeEventListener('canplay', go); };
+    return () => { cancelled = true; clearTimeout(preloadTimer); v.removeEventListener('playing', go); };
   }, [idx, portrait]);
 
   // 轮播计时
@@ -113,15 +124,28 @@ export default function Hero() {
     return () => clearTimeout(t);
   }, [idx, inView, reduce, mini.isOpen]);
 
-  // 不在视野内暂停视频；微信等不允许自动播放时，用户第一次触摸后再播
+  // 不在视野内暂停视频，回到视野内接着播
   useEffect(() => {
-    const v = on >= 0 ? vids[on].current : null;
-    if (!v) return undefined;
-    if (inView) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause();
-    const kick = () => { const p = vids[slotRef.current].current?.play(); if (p && p.catch) p.catch(() => {}); };
-    window.addEventListener('touchstart', kick, { once: true, passive: true });
-    return () => window.removeEventListener('touchstart', kick);
+    inViewRef.current = inView;
+    const v = wantRef.current;
+    if (!v) return;
+    if (inView) playVideo(v); else v.pause();
   }, [inView, on]);
+
+  // 还是被拦下时（省电模式、部分内置浏览器）：用户点一下屏幕就播。
+  // 只认 touchend / click（iPhone 不把 touchstart 当成"用户操作"），一直挂着，播起来之后就什么都不做
+  useEffect(() => {
+    const kick = () => {
+      const v = wantRef.current;
+      if (!v || !inViewRef.current || !v.paused) return;
+      playVideo(v);
+    };
+    window.addEventListener('touchend', kick, { passive: true });
+    window.addEventListener('click', kick);
+    // 微信：JSBridge 就绪时再试一次
+    const offWx = onWechatReady(() => { if (wantRef.current && inViewRef.current) playVideo(wantRef.current); });
+    return () => { window.removeEventListener('touchend', kick); window.removeEventListener('click', kick); offWx(); };
+  }, []);
 
   const poster = img(portrait ? set.posterPort : set.posterLand, portrait ? 1000 : 1800);
   const lineIn = (i) => ({
@@ -146,7 +170,7 @@ export default function Hero() {
           />
         </AnimatePresence>
         {vids.map((r, i) => (
-          <video key={i} ref={r} className={'hv' + (on === i ? ' on' : '')} muted playsInline loop preload="auto"
+          <video key={i} ref={r} className={'hv' + (on === i ? ' on' : '')} muted playsInline loop preload="auto" autoPlay
             webkit-playsinline="true" x5-playsinline="true" />
         ))}
         <div className="grade-layer" />
